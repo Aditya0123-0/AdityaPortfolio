@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 font-body text-text-primary;
+  background:
+    radial-gradient(circle at top left, rgba(79, 70, 229, 0.18), transparent 32%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.16), transparent 28%),
+    linear-gradient(180deg, #020617 0%, #020617 100%);
+}
+
+::selection {
+  background: rgba(79, 70, 229, 0.35);
+  color: #f8fafc;
+}
+
+.grid-backdrop {
+  background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.16) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.glass-panel {
+  @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+}
+
+.section-surface {
+  @apply border-y border-white/5 bg-gradient-to-b from-white/[0.02] to-transparent;
+}

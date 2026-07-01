@@ -1,0 +1,91 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.13.0
+2 info using node@v24.16.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\adity\OneDrive\Documents\Porfolio\.npmrc
+5 silly config load:file:C:\Users\adity\.npmrc
+6 silly config load:file:C:\Users\adity\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install"
+9 verbose logfile logs-max:10 dir:C:\Users\adity\OneDrive\Documents\Porfolio\.npm-cache\_logs\2026-06-23T14_08_36_450Z-
+10 verbose logfile C:\Users\adity\OneDrive\Documents\Porfolio\.npm-cache\_logs\2026-06-23T14_08_36_450Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 silly idealTree buildDeps
+14 silly fetch manifest firebase@^12.1.0
+15 silly packumentCache full:https://registry.npmjs.org/firebase cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/npm 478ms
+17 http fetch GET 200 https://registry.npmjs.org/firebase 2246ms (cache miss)
+18 silly packumentCache full:https://registry.npmjs.org/firebase set size:undefined disposed:false
+19 silly fetch manifest framer-motion@^12.23.12
+20 silly packumentCache full:https://registry.npmjs.org/framer-motion cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/framer-motion 748ms (cache miss)
+22 silly packumentCache full:https://registry.npmjs.org/framer-motion set size:undefined disposed:false
+23 silly fetch manifest @emotion/is-prop-valid@*
+24 silly packumentCache full:https://registry.npmjs.org/@emotion%2fis-prop-valid cache-miss
+25 http fetch GET 200 https://registry.npmjs.org/@emotion%2fis-prop-valid 96ms (cache miss)
+26 silly packumentCache full:https://registry.npmjs.org/@emotion%2fis-prop-valid set size:undefined disposed:false
+27 silly fetch manifest react@^19.1.1
+28 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+29 http fetch GET 200 https://registry.npmjs.org/react 680ms (cache miss)
+30 silly packumentCache full:https://registry.npmjs.org/react set size:undefined disposed:false
+31 silly fetch manifest react-dom@^19.1.1
+32 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+33 http fetch GET 200 https://registry.npmjs.org/react-dom 729ms (cache miss)
+34 silly packumentCache full:https://registry.npmjs.org/react-dom set size:undefined disposed:false
+35 silly fetch manifest lucide-react@^0.542.0
+36 silly packumentCache full:https://registry.npmjs.org/lucide-react cache-miss
+37 http fetch GET 200 https://registry.npmjs.org/lucide-react 182ms (cache miss)
+38 silly packumentCache full:https://registry.npmjs.org/lucide-react set size:undefined disposed:false
+39 silly fetch manifest react-helmet-async@^2.0.5
+40 silly packumentCache full:https://registry.npmjs.org/react-helmet-async cache-miss
+41 http fetch GET 200 https://registry.npmjs.org/react-helmet-async 89ms (cache miss)
+42 silly packumentCache full:https://registry.npmjs.org/react-helmet-async set size:undefined disposed:false
+43 silly fetch manifest react@^16.6.0 || ^17.0.0 || ^18.0.0
+44 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+45 http cache https://registry.npmjs.org/react 70ms (cache hit)
+46 silly packumentCache full:https://registry.npmjs.org/react set size:6729117 disposed:false
+47 verbose stack Error: unable to resolve dependency tree
+47 verbose stack     at #failPeerConflict (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:1403:25)
+47 verbose stack     at #loadPeerSet (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:1369:33)
+47 verbose stack     at async #buildDepStep (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:917:11)
+47 verbose stack     at async Arborist.buildIdealTree (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:170:7)
+47 verbose stack     at async Promise.all (index 1)
+47 verbose stack     at async Arborist.reify (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:111:5)
+47 verbose stack     at async Install.exec (C:\Program Files\nodejs\node_modules\npm\lib\commands\install.js:146:5)
+47 verbose stack     at async Npm.exec (C:\Program Files\nodejs\node_modules\npm\lib\npm.js:193:9)
+47 verbose stack     at async module.exports (C:\Program Files\nodejs\node_modules\npm\lib\cli\entry.js:67:5)
+48 error code ERESOLVE
+49 error ERESOLVE unable to resolve dependency tree
+50 error
+51 error While resolving: aditya-wadkar-portfolio@1.0.0
+51 error Found: react@19.2.7
+51 error node_modules/react
+51 error   react@"^19.1.1" from the root project
+51 error
+51 error Could not resolve dependency:
+51 error peer react@"^16.6.0 || ^17.0.0 || ^18.0.0" from react-helmet-async@2.0.5
+51 error node_modules/react-helmet-async
+51 error   react-helmet-async@"^2.0.5" from the root project
+51 error
+51 error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+52 error
+52 error
+52 error For a full report see:
+52 error C:\Users\adity\OneDrive\Documents\Porfolio\.npm-cache\_logs\2026-06-23T14_08_36_450Z-eresolve-report.txt
+53 silly unfinished npm timer reify 1782223717961
+54 silly unfinished npm timer reify:loadTrees 1782223717964
+55 silly unfinished npm timer idealTree:buildDeps 1782223718033
+56 silly unfinished npm timer idealTree:#root 1782223718035
+57 verbose cwd C:\Users\adity\OneDrive\Documents\Porfolio
+58 verbose os Windows_NT 10.0.26200
+59 verbose node v24.16.0
+60 verbose npm  v11.13.0
+61 notice
+61 notice New minor version of npm available! 11.13.0 -> 11.17.0
+61 notice Changelog: https://github.com/npm/cli/releases/tag/v11.17.0
+61 notice To update run: npm install -g npm@11.17.0
+61 notice  { force: true, Symbol(proc-log.meta): true }
+62 verbose exit 1
+63 verbose code 1
+64 error A complete log of this run can be found in: C:\Users\adity\OneDrive\Documents\Porfolio\.npm-cache\_logs\2026-06-23T14_08_36_450Z-debug-0.log

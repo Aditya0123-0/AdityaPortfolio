@@ -1,0 +1,888 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.13.0
+2 info using node@v24.16.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\adity\OneDrive\Documents\Porfolio\.npmrc
+5 silly config load:file:C:\Users\adity\.npmrc
+6 silly config load:file:C:\Users\adity\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install" "--legacy-peer-deps"
+9 verbose logfile logs-max:10 dir:C:\Users\adity\OneDrive\Documents\Porfolio\.npm-cache\_logs\2026-06-23T14_12_06_955Z-
+10 verbose logfile C:\Users\adity\OneDrive\Documents\Porfolio\.npm-cache\_logs\2026-06-23T14_12_06_955Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 silly idealTree buildDeps
+14 silly fetch manifest fsevents@~2.3.2
+15 silly packumentCache full:https://registry.npmjs.org/fsevents cache-miss
+16 http cache https://registry.npmjs.org/fsevents 39ms (cache hit)
+17 silly packumentCache full:https://registry.npmjs.org/fsevents set size:182472 disposed:false
+18 silly placeDep ROOT fsevents@2.3.3 OK for: chokidar@3.6.0 want: ~2.3.2
+19 silly fetch manifest @esbuild/aix-ppc64@0.27.7
+20 silly packumentCache full:https://registry.npmjs.org/@esbuild%2faix-ppc64 cache-miss
+21 http cache https://registry.npmjs.org/@esbuild%2faix-ppc64 12ms (cache hit)
+22 silly packumentCache full:https://registry.npmjs.org/@esbuild%2faix-ppc64 set size:65972 disposed:false
+23 silly fetch manifest @esbuild/android-arm@0.27.7
+24 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-arm cache-miss
+25 http cache https://registry.npmjs.org/@esbuild%2fandroid-arm 14ms (cache hit)
+26 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-arm set size:223400 disposed:false
+27 silly fetch manifest @esbuild/android-arm64@0.27.7
+28 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-arm64 cache-miss
+29 http cache https://registry.npmjs.org/@esbuild%2fandroid-arm64 14ms (cache hit)
+30 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-arm64 set size:202366 disposed:false
+31 silly fetch manifest @esbuild/android-x64@0.27.7
+32 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-x64 cache-miss
+33 http cache https://registry.npmjs.org/@esbuild%2fandroid-x64 12ms (cache hit)
+34 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fandroid-x64 set size:197200 disposed:false
+35 silly fetch manifest @esbuild/darwin-arm64@0.27.7
+36 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fdarwin-arm64 cache-miss
+37 http cache https://registry.npmjs.org/@esbuild%2fdarwin-arm64 12ms (cache hit)
+38 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fdarwin-arm64 set size:199630 disposed:false
+39 silly fetch manifest @esbuild/darwin-x64@0.27.7
+40 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fdarwin-x64 cache-miss
+41 http cache https://registry.npmjs.org/@esbuild%2fdarwin-x64 12ms (cache hit)
+42 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fdarwin-x64 set size:197848 disposed:false
+43 silly fetch manifest @esbuild/freebsd-arm64@0.27.7
+44 silly packumentCache full:https://registry.npmjs.org/@esbuild%2ffreebsd-arm64 cache-miss
+45 http cache https://registry.npmjs.org/@esbuild%2ffreebsd-arm64 10ms (cache hit)
+46 silly packumentCache full:https://registry.npmjs.org/@esbuild%2ffreebsd-arm64 set size:200534 disposed:false
+47 silly fetch manifest @esbuild/freebsd-x64@0.27.7
+48 silly packumentCache full:https://registry.npmjs.org/@esbuild%2ffreebsd-x64 cache-miss
+49 http cache https://registry.npmjs.org/@esbuild%2ffreebsd-x64 28ms (cache hit)
+50 silly packumentCache full:https://registry.npmjs.org/@esbuild%2ffreebsd-x64 set size:198734 disposed:false
+51 silly fetch manifest @esbuild/linux-arm@0.27.7
+52 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-arm cache-miss
+53 http cache https://registry.npmjs.org/@esbuild%2flinux-arm 16ms (cache hit)
+54 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-arm set size:196784 disposed:false
+55 silly fetch manifest @esbuild/linux-arm64@0.27.7
+56 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-arm64 cache-miss
+57 http cache https://registry.npmjs.org/@esbuild%2flinux-arm64 17ms (cache hit)
+58 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-arm64 set size:198939 disposed:false
+59 silly fetch manifest @esbuild/linux-ia32@0.27.7
+60 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-ia32 cache-miss
+61 http cache https://registry.npmjs.org/@esbuild%2flinux-ia32 26ms (cache hit)
+62 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-ia32 set size:197805 disposed:false
+63 silly fetch manifest @esbuild/linux-loong64@0.27.7
+64 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-loong64 cache-miss
+65 http cache https://registry.npmjs.org/@esbuild%2flinux-loong64 26ms (cache hit)
+66 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-loong64 set size:253896 disposed:false
+67 silly fetch manifest @esbuild/linux-mips64el@0.27.7
+68 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-mips64el cache-miss
+69 http cache https://registry.npmjs.org/@esbuild%2flinux-mips64el 27ms (cache hit)
+70 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-mips64el set size:202764 disposed:false
+71 silly fetch manifest @esbuild/linux-ppc64@0.27.7
+72 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-ppc64 cache-miss
+73 http cache https://registry.npmjs.org/@esbuild%2flinux-ppc64 19ms (cache hit)
+74 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-ppc64 set size:200994 disposed:false
+75 silly fetch manifest @esbuild/linux-riscv64@0.27.7
+76 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-riscv64 cache-miss
+77 http cache https://registry.npmjs.org/@esbuild%2flinux-riscv64 21ms (cache hit)
+78 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-riscv64 set size:200662 disposed:false
+79 silly fetch manifest @esbuild/linux-s390x@0.27.7
+80 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-s390x cache-miss
+81 http cache https://registry.npmjs.org/@esbuild%2flinux-s390x 20ms (cache hit)
+82 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-s390x set size:200463 disposed:false
+83 silly fetch manifest @esbuild/linux-x64@0.27.7
+84 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-x64 cache-miss
+85 http cache https://registry.npmjs.org/@esbuild%2flinux-x64 19ms (cache hit)
+86 silly packumentCache full:https://registry.npmjs.org/@esbuild%2flinux-x64 set size:197126 disposed:false
+87 silly fetch manifest @esbuild/netbsd-arm64@0.27.7
+88 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fnetbsd-arm64 cache-miss
+89 http cache https://registry.npmjs.org/@esbuild%2fnetbsd-arm64 23ms (cache hit)
+90 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fnetbsd-arm64 set size:42467 disposed:false
+91 silly fetch manifest @esbuild/netbsd-x64@0.27.7
+92 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fnetbsd-x64 cache-miss
+93 http cache https://registry.npmjs.org/@esbuild%2fnetbsd-x64 26ms (cache hit)
+94 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fnetbsd-x64 set size:195514 disposed:false
+95 silly fetch manifest @esbuild/openbsd-arm64@0.27.7
+96 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fopenbsd-arm64 cache-miss
+97 http cache https://registry.npmjs.org/@esbuild%2fopenbsd-arm64 21ms (cache hit)
+98 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fopenbsd-arm64 set size:47792 disposed:false
+99 silly fetch manifest @esbuild/openbsd-x64@0.27.7
+100 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fopenbsd-x64 cache-miss
+101 http cache https://registry.npmjs.org/@esbuild%2fopenbsd-x64 17ms (cache hit)
+102 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fopenbsd-x64 set size:198745 disposed:false
+103 silly fetch manifest @esbuild/openharmony-arm64@0.27.7
+104 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fopenharmony-arm64 cache-miss
+105 http cache https://registry.npmjs.org/@esbuild%2fopenharmony-arm64 17ms (cache hit)
+106 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fopenharmony-arm64 set size:31189 disposed:false
+107 silly fetch manifest @esbuild/sunos-x64@0.27.7
+108 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fsunos-x64 cache-miss
+109 http cache https://registry.npmjs.org/@esbuild%2fsunos-x64 29ms (cache hit)
+110 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fsunos-x64 set size:197370 disposed:false
+111 silly fetch manifest @esbuild/win32-arm64@0.27.7
+112 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-arm64 cache-miss
+113 http cache https://registry.npmjs.org/@esbuild%2fwin32-arm64 15ms (cache hit)
+114 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-arm64 set size:199171 disposed:false
+115 silly fetch manifest @esbuild/win32-ia32@0.27.7
+116 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-ia32 cache-miss
+117 http cache https://registry.npmjs.org/@esbuild%2fwin32-ia32 21ms (cache hit)
+118 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-ia32 set size:198030 disposed:false
+119 silly placeDep ROOT @esbuild/aix-ppc64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+120 silly placeDep ROOT @esbuild/android-arm@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+121 silly placeDep ROOT @esbuild/android-arm64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+122 silly placeDep ROOT @esbuild/android-x64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+123 silly placeDep ROOT @esbuild/darwin-arm64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+124 silly placeDep ROOT @esbuild/darwin-x64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+125 silly placeDep ROOT @esbuild/freebsd-arm64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+126 silly placeDep ROOT @esbuild/freebsd-x64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+127 silly placeDep ROOT @esbuild/linux-arm@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+128 silly placeDep ROOT @esbuild/linux-arm64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+129 silly placeDep ROOT @esbuild/linux-ia32@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+130 silly placeDep ROOT @esbuild/linux-loong64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+131 silly placeDep ROOT @esbuild/linux-mips64el@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+132 silly placeDep ROOT @esbuild/linux-ppc64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+133 silly placeDep ROOT @esbuild/linux-riscv64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+134 silly placeDep ROOT @esbuild/linux-s390x@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+135 silly placeDep ROOT @esbuild/linux-x64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+136 silly placeDep ROOT @esbuild/netbsd-arm64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+137 silly placeDep ROOT @esbuild/netbsd-x64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+138 silly placeDep ROOT @esbuild/openbsd-arm64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+139 silly placeDep ROOT @esbuild/openbsd-x64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+140 silly placeDep ROOT @esbuild/openharmony-arm64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+141 silly placeDep ROOT @esbuild/sunos-x64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+142 silly placeDep ROOT @esbuild/win32-arm64@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+143 silly placeDep ROOT @esbuild/win32-ia32@0.27.7 OK for: esbuild@0.27.7 want: 0.27.7
+144 silly fetch manifest @rollup/rollup-darwin-arm64@4.62.2
+145 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 cache-miss
+146 http cache https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 30ms (cache hit)
+147 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 set size:347013 disposed:false
+148 silly fetch manifest @rollup/rollup-android-arm64@4.62.2
+149 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm64 cache-miss
+150 http cache https://registry.npmjs.org/@rollup%2frollup-android-arm64 20ms (cache hit)
+151 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm64 set size:348555 disposed:false
+152 silly fetch manifest @rollup/rollup-win32-arm64-msvc@4.62.2
+153 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc cache-miss
+154 http cache https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc 19ms (cache hit)
+155 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc set size:352045 disposed:false
+156 silly fetch manifest @rollup/rollup-freebsd-arm64@4.62.2
+157 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 cache-miss
+158 http cache https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 16ms (cache hit)
+159 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 set size:196758 disposed:false
+160 silly fetch manifest @rollup/rollup-linux-arm64-gnu@4.62.2
+161 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu cache-miss
+162 http cache https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu 15ms (cache hit)
+163 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu set size:354340 disposed:false
+164 silly fetch manifest @rollup/rollup-linux-arm64-musl@4.62.2
+165 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl cache-miss
+166 http cache https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl 16ms (cache hit)
+167 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl set size:309760 disposed:false
+168 silly fetch manifest @rollup/rollup-android-arm-eabi@4.62.2
+169 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi cache-miss
+170 http cache https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi 15ms (cache hit)
+171 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi set size:352055 disposed:false
+172 silly fetch manifest @rollup/rollup-linux-arm-gnueabihf@4.62.2
+173 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf cache-miss
+174 http cache https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf 17ms (cache hit)
+175 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf set size:357969 disposed:false
+176 silly fetch manifest @rollup/rollup-linux-arm-musleabihf@4.62.2
+177 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf cache-miss
+178 http cache https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf 17ms (cache hit)
+179 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf set size:252175 disposed:false
+180 silly fetch manifest @rollup/rollup-win32-ia32-msvc@4.62.2
+181 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc cache-miss
+182 http cache https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc 20ms (cache hit)
+183 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc set size:350519 disposed:false
+184 silly fetch manifest @rollup/rollup-linux-loong64-gnu@4.62.2
+185 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu cache-miss
+186 http cache https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu 18ms (cache hit)
+187 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu set size:78884 disposed:false
+188 silly fetch manifest @rollup/rollup-linux-loong64-musl@4.62.2
+189 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl cache-miss
+190 http cache https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl 16ms (cache hit)
+191 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl set size:40918 disposed:false
+192 silly fetch manifest @rollup/rollup-linux-riscv64-gnu@4.62.2
+193 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu cache-miss
+194 http cache https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu 32ms (cache hit)
+195 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu set size:280570 disposed:false
+196 silly fetch manifest @rollup/rollup-linux-riscv64-musl@4.62.2
+197 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl cache-miss
+198 http cache https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl 19ms (cache hit)
+199 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl set size:126584 disposed:false
+200 silly fetch manifest @rollup/rollup-linux-ppc64-gnu@4.62.2
+201 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu cache-miss
+202 http cache https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu 21ms (cache hit)
+203 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu set size:99023 disposed:false
+204 silly fetch manifest @rollup/rollup-linux-ppc64-musl@4.62.2
+205 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl cache-miss
+206 http cache https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl 20ms (cache hit)
+207 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl set size:40580 disposed:false
+208 silly fetch manifest @rollup/rollup-linux-s390x-gnu@4.62.2
+209 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu cache-miss
+210 http cache https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu 17ms (cache hit)
+211 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu set size:254191 disposed:false
+212 silly fetch manifest @rollup/rollup-darwin-x64@4.62.2
+213 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-x64 cache-miss
+214 http cache https://registry.npmjs.org/@rollup%2frollup-darwin-x64 17ms (cache hit)
+215 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-x64 set size:342135 disposed:false
+216 silly fetch manifest @rollup/rollup-freebsd-x64@4.62.2
+217 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 cache-miss
+218 http cache https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 20ms (cache hit)
+219 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 set size:194771 disposed:false
+220 silly fetch manifest @rollup/rollup-linux-x64-gnu@4.62.2
+221 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu cache-miss
+222 http cache https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu 30ms (cache hit)
+223 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu set size:349401 disposed:false
+224 silly fetch manifest @rollup/rollup-linux-x64-musl@4.62.2
+225 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl cache-miss
+226 http cache https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl 27ms (cache hit)
+227 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl set size:348779 disposed:false
+228 silly fetch manifest @rollup/rollup-openbsd-x64@4.62.2
+229 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 cache-miss
+230 http cache https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 26ms (cache hit)
+231 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 set size:39516 disposed:false
+232 silly fetch manifest @rollup/rollup-openharmony-arm64@4.62.2
+233 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 cache-miss
+234 http cache https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 27ms (cache hit)
+235 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 set size:79697 disposed:false
+236 silly placeDep ROOT @rollup/rollup-android-arm-eabi@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+237 silly placeDep ROOT @rollup/rollup-android-arm64@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+238 silly placeDep ROOT @rollup/rollup-darwin-arm64@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+239 silly placeDep ROOT @rollup/rollup-darwin-x64@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+240 silly placeDep ROOT @rollup/rollup-freebsd-arm64@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+241 silly placeDep ROOT @rollup/rollup-freebsd-x64@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+242 silly placeDep ROOT @rollup/rollup-linux-arm-gnueabihf@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+243 silly placeDep ROOT @rollup/rollup-linux-arm-musleabihf@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+244 silly placeDep ROOT @rollup/rollup-linux-arm64-gnu@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+245 silly placeDep ROOT @rollup/rollup-linux-arm64-musl@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+246 silly placeDep ROOT @rollup/rollup-linux-loong64-gnu@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+247 silly placeDep ROOT @rollup/rollup-linux-loong64-musl@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+248 silly placeDep ROOT @rollup/rollup-linux-ppc64-gnu@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+249 silly placeDep ROOT @rollup/rollup-linux-ppc64-musl@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+250 silly placeDep ROOT @rollup/rollup-linux-riscv64-gnu@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+251 silly placeDep ROOT @rollup/rollup-linux-riscv64-musl@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+252 silly placeDep ROOT @rollup/rollup-linux-s390x-gnu@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+253 silly placeDep ROOT @rollup/rollup-linux-x64-gnu@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+254 silly placeDep ROOT @rollup/rollup-linux-x64-musl@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+255 silly placeDep ROOT @rollup/rollup-openbsd-x64@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+256 silly placeDep ROOT @rollup/rollup-openharmony-arm64@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+257 silly placeDep ROOT @rollup/rollup-win32-arm64-msvc@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+258 silly placeDep ROOT @rollup/rollup-win32-ia32-msvc@4.62.2 OK for: rollup@4.62.2 want: 4.62.2
+259 silly reify mark retired [
+259 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\autoprefixer',
+259 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\autoprefixer',
+259 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\autoprefixer.cmd',
+259 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\autoprefixer.ps1'
+259 silly reify ]
+260 silly reify mark retired [
+260 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\baseline-browser-mapping',
+260 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\baseline-browser-mapping',
+260 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\baseline-browser-mapping.cmd',
+260 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\baseline-browser-mapping.ps1'
+260 silly reify ]
+261 silly reify mark retired [
+261 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\browserslist',
+261 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\browserslist',
+261 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\browserslist.cmd',
+261 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\browserslist.ps1'
+261 silly reify ]
+262 silly reify mark retired [
+262 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\cssesc',
+262 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\cssesc',
+262 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\cssesc.cmd',
+262 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\cssesc.ps1'
+262 silly reify ]
+263 silly reify mark retired [
+263 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\esbuild',
+263 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\esbuild',
+263 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\esbuild.cmd',
+263 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\esbuild.ps1'
+263 silly reify ]
+264 silly reify mark retired [
+264 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\jsesc',
+264 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jsesc',
+264 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jsesc.cmd',
+264 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jsesc.ps1'
+264 silly reify ]
+265 silly reify mark retired [
+265 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\json5',
+265 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\json5',
+265 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\json5.cmd',
+265 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\json5.ps1'
+265 silly reify ]
+266 silly reify mark retired [
+266 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\jiti',
+266 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jiti',
+266 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jiti.cmd',
+266 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jiti.ps1'
+266 silly reify ]
+267 silly reify mark retired [
+267 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\loose-envify',
+267 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\loose-envify',
+267 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\loose-envify.cmd',
+267 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\loose-envify.ps1'
+267 silly reify ]
+268 silly reify mark retired [
+268 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\nanoid',
+268 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\nanoid',
+268 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\nanoid.cmd',
+268 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\nanoid.ps1'
+268 silly reify ]
+269 silly reify mark retired [
+269 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\resolve',
+269 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\resolve',
+269 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\resolve.cmd',
+269 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\resolve.ps1'
+269 silly reify ]
+270 silly reify mark retired [
+270 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\rollup',
+270 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\rollup',
+270 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\rollup.cmd',
+270 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\rollup.ps1'
+270 silly reify ]
+271 silly reify mark retired [
+271 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\semver',
+271 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\semver',
+271 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\semver.cmd',
+271 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\semver.ps1'
+271 silly reify ]
+272 silly reify mark retired [
+272 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\tailwindcss',
+272 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwind',
+272 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwind.cmd',
+272 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwind.ps1',
+272 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwindcss',
+272 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwindcss.cmd',
+272 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwindcss.ps1'
+272 silly reify ]
+273 silly reify mark retired [
+273 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\sucrase',
+273 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase',
+273 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase.cmd',
+273 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase.ps1',
+273 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase-node',
+273 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase-node.cmd',
+273 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase-node.ps1'
+273 silly reify ]
+274 silly reify mark retired [
+274 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\typescript',
+274 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsc',
+274 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsc.cmd',
+274 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsc.ps1',
+274 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsserver',
+274 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsserver.cmd',
+274 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsserver.ps1'
+274 silly reify ]
+275 silly reify mark retired [
+275 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\update-browserslist-db',
+275 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\update-browserslist-db',
+275 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\update-browserslist-db.cmd',
+275 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\update-browserslist-db.ps1'
+275 silly reify ]
+276 silly reify mark retired [
+276 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\vite',
+276 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\vite',
+276 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\vite.cmd',
+276 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\vite.ps1'
+276 silly reify ]
+277 silly reify mark retired [
+277 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\@babel\\parser',
+277 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\parser',
+277 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\parser.cmd',
+277 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\parser.ps1'
+277 silly reify ]
+278 silly reify mark retired [
+278 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\@grpc\\proto-loader',
+278 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\proto-loader-gen-types',
+278 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\proto-loader-gen-types.cmd',
+278 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\proto-loader-gen-types.ps1'
+278 silly reify ]
+279 silly reify moves {
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\autoprefixer': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.autoprefixer-bvECtwo8',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\autoprefixer': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.autoprefixer-dJimE7Qj',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\autoprefixer.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.autoprefixer.cmd-yJZZJrPR',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\autoprefixer.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.autoprefixer.ps1-jCDL1kXG',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\baseline-browser-mapping': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.baseline-browser-mapping-ockjbIhn',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\baseline-browser-mapping': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.baseline-browser-mapping-NFsMEVM3',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\baseline-browser-mapping.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.baseline-browser-mapping.cmd-ztSWdPGj',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\baseline-browser-mapping.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.baseline-browser-mapping.ps1-pUZWY3xF',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\browserslist': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.browserslist-bB8kOn4b',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\browserslist': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.browserslist-zPKwIVVr',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\browserslist.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.browserslist.cmd-wBXdw253',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\browserslist.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.browserslist.ps1-2nCmpTLZ',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\cssesc': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.cssesc-oC445MJu',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\cssesc': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.cssesc-1Jo0ghzc',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\cssesc.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.cssesc.cmd-NpyshAyX',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\cssesc.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.cssesc.ps1-Rd8fWMbJ',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\esbuild': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.esbuild-3u3GftTP',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\esbuild': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.esbuild-POqF7tjs',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\esbuild.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.esbuild.cmd-uIfHZR7h',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\esbuild.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.esbuild.ps1-nFe8KMld',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\jsesc': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.jsesc-K9zAg8YC',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jsesc': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.jsesc-Pbby4PWU',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jsesc.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.jsesc.cmd-xpgvYIn5',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jsesc.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.jsesc.ps1-f5TOnrfZ',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\json5': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.json5-DnCQRXzl',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\json5': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.json5-rQg5Jpoq',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\json5.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.json5.cmd-dD0QkhWB',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\json5.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.json5.ps1-NPY8ywGg',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\jiti': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.jiti-rg0rA857',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jiti': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.jiti-givmF4Zt',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jiti.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.jiti.cmd-FqFYw4Ix',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\jiti.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.jiti.ps1-Ruo229xU',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\loose-envify': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.loose-envify-QGkGoWfT',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\loose-envify': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.loose-envify-DO4imu3y',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\loose-envify.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.loose-envify.cmd-cfJSji67',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\loose-envify.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.loose-envify.ps1-UiQNYnMo',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\nanoid': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.nanoid-tedzDiPF',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\nanoid': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.nanoid-1GeKF6YB',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\nanoid.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.nanoid.cmd-rAkUbUVd',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\nanoid.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.nanoid.ps1-TNdD6orl',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\resolve': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.resolve-4dLFTX4K',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\resolve': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.resolve-rFS25MKR',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\resolve.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.resolve.cmd-bvo61uQv',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\resolve.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.resolve.ps1-NBwIU1lf',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\rollup': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.rollup-BWfqBJJg',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\rollup': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.rollup-RArThQ0j',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\rollup.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.rollup.cmd-6VHeSOY3',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\rollup.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.rollup.ps1-iZVVyoMX',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\semver': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.semver-AXXXyuYB',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\semver': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.semver-ATexPKFV',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\semver.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.semver.cmd-rVDPdFpe',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\semver.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.semver.ps1-L07zuYDI',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\tailwindcss': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.tailwindcss-fwtRUPK3',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwind': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tailwind-GVJ2TVOR',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwind.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tailwind.cmd-ISjFPeJv',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwind.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tailwind.ps1-pQboySPn',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwindcss': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tailwindcss-wTrNpAKQ',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwindcss.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tailwindcss.cmd-0ibNw4g7',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tailwindcss.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tailwindcss.ps1-Wjrs2HDa',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\sucrase': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.sucrase-hEHTI1a9',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.sucrase-X2ryYBof',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.sucrase.cmd-uzYF7gye',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.sucrase.ps1-wXXsOJ4P',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase-node': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.sucrase-node-fSMx4KQp',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase-node.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.sucrase-node.cmd-6kxQZqx5',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\sucrase-node.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.sucrase-node.ps1-7WncrTcN',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\typescript': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.typescript-3bxhpaeC',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsc': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tsc-cJsvcUBl',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsc.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tsc.cmd-2FtAvF3V',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsc.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tsc.ps1-wxxlntUd',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsserver': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tsserver-CHxJGzfa',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsserver.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tsserver.cmd-X917orct',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\tsserver.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.tsserver.ps1-9Areq2St',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\update-browserslist-db': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.update-browserslist-db-YAfRgGYy',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\update-browserslist-db': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.update-browserslist-db-dgY8XG3e',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\update-browserslist-db.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.update-browserslist-db.cmd-BLCZ6ljU',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\update-browserslist-db.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.update-browserslist-db.ps1-1zGKNzPN',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\vite': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.vite-fOXgvqsS',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\vite': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.vite-yZo5Zs5M',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\vite.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.vite.cmd-sG78hThs',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\vite.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.vite.ps1-rHyTf2DV',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\@babel\\parser': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\@babel\\.parser-BOhE8A2y',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\parser': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.parser-C8PiQC8o',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\parser.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.parser.cmd-tLy56S9A',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\parser.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.parser.ps1-UeFTCSFL',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\@grpc\\proto-loader': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\@grpc\\.proto-loader-Dj6VbPNJ',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\proto-loader-gen-types': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.proto-loader-gen-types-Yv1o3gg4',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\proto-loader-gen-types.cmd': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.proto-loader-gen-types.cmd-EZ8O9qfy',
+279 silly reify   'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\proto-loader-gen-types.ps1': 'C:\\Users\\adity\\OneDrive\\Documents\\Porfolio\\node_modules\\.bin\\.proto-loader-gen-types.ps1-W7ah6e7x'
+279 silly reify }
+280 silly audit bulk request {
+280 silly audit   arg: [ '5.0.2' ],
+280 silly audit   'ansi-regex': [ '5.0.1' ],
+280 silly audit   anymatch: [ '3.1.3' ],
+280 silly audit   'any-promise': [ '1.3.0' ],
+280 silly audit   'baseline-browser-mapping': [ '2.10.38' ],
+280 silly audit   'ansi-styles': [ '4.3.0' ],
+280 silly audit   autoprefixer: [ '10.5.0' ],
+280 silly audit   'binary-extensions': [ '2.3.0' ],
+280 silly audit   braces: [ '3.0.3' ],
+280 silly audit   'caniuse-lite': [ '1.0.30001799' ],
+280 silly audit   chokidar: [ '3.6.0' ],
+280 silly audit   'glob-parent': [ '5.1.2', '6.0.2' ],
+280 silly audit   browserslist: [ '4.28.4' ],
+280 silly audit   'color-convert': [ '2.0.1' ],
+280 silly audit   cliui: [ '8.0.1' ],
+280 silly audit   'color-name': [ '1.1.4' ],
+280 silly audit   commander: [ '4.1.1' ],
+280 silly audit   'camelcase-css': [ '2.0.1' ],
+280 silly audit   cookie: [ '1.1.1' ],
+280 silly audit   cssesc: [ '3.0.0' ],
+280 silly audit   'convert-source-map': [ '2.0.0' ],
+280 silly audit   csstype: [ '3.2.3' ],
+280 silly audit   debug: [ '4.4.3' ],
+280 silly audit   didyoumean: [ '1.2.2' ],
+280 silly audit   dlv: [ '1.1.3' ],
+280 silly audit   'electron-to-chromium': [ '1.5.377' ],
+280 silly audit   esbuild: [ '0.27.7' ],
+280 silly audit   escalade: [ '3.2.0' ],
+280 silly audit   'fast-glob': [ '3.3.3' ],
+280 silly audit   'emoji-regex': [ '8.0.0' ],
+280 silly audit   fastq: [ '1.20.1' ],
+280 silly audit   'faye-websocket': [ '0.11.4' ],
+280 silly audit   fdir: [ '6.5.0' ],
+280 silly audit   'es-errors': [ '1.3.0' ],
+280 silly audit   firebase: [ '12.15.0' ],
+280 silly audit   'fraction.js': [ '5.3.4' ],
+280 silly audit   'fill-range': [ '7.1.1' ],
+280 silly audit   'framer-motion': [ '12.40.0' ],
+280 silly audit   'function-bind': [ '1.1.2' ],
+280 silly audit   gensync: [ '1.0.0-beta.2' ],
+280 silly audit   'get-caller-file': [ '2.0.5' ],
+280 silly audit   hasown: [ '2.0.4' ],
+280 silly audit   idb: [ '7.1.1' ],
+280 silly audit   'http-parser-js': [ '0.5.10' ],
+280 silly audit   invariant: [ '2.2.4' ],
+280 silly audit   'is-core-module': [ '2.16.2' ],
+280 silly audit   'is-binary-path': [ '2.1.0' ],
+280 silly audit   'is-extglob': [ '2.1.1' ],
+280 silly audit   'is-glob': [ '4.0.3' ],
+280 silly audit   'is-fullwidth-code-point': [ '3.0.0' ],
+280 silly audit   jiti: [ '1.21.7' ],
+280 silly audit   jsesc: [ '3.1.0' ],
+280 silly audit   'is-number': [ '7.0.0' ],
+280 silly audit   json5: [ '2.2.3' ],
+280 silly audit   'js-tokens': [ '4.0.0' ],
+280 silly audit   lilconfig: [ '3.1.3' ],
+280 silly audit   'lines-and-columns': [ '1.2.4' ],
+280 silly audit   'lodash.camelcase': [ '4.3.0' ],
+280 silly audit   long: [ '5.3.2' ],
+280 silly audit   'lru-cache': [ '5.1.1' ],
+280 silly audit   merge2: [ '1.4.1' ],
+280 silly audit   'lucide-react': [ '0.542.0' ],
+280 silly audit   micromatch: [ '4.0.8' ],
+280 silly audit   'motion-dom': [ '12.40.0' ],
+280 silly audit   'loose-envify': [ '1.4.0' ],
+280 silly audit   'motion-utils': [ '12.39.0' ],
+280 silly audit   ms: [ '2.1.3' ],
+280 silly audit   mz: [ '2.7.0' ],
+280 silly audit   nanoid: [ '3.3.15' ],
+280 silly audit   'node-releases': [ '2.0.48' ],
+280 silly audit   'normalize-path': [ '3.0.0' ],
+280 silly audit   'object-hash': [ '3.0.0' ],
+280 silly audit   'path-parse': [ '1.0.7' ],
+280 silly audit   picocolors: [ '1.1.1' ],
+280 silly audit   picomatch: [ '2.3.2', '4.0.4' ],
+280 silly audit   pirates: [ '4.0.7' ],
+280 silly audit   'object-assign': [ '4.1.1' ],
+280 silly audit   pify: [ '2.3.0' ],
+280 silly audit   postcss: [ '8.5.15' ],
+280 silly audit   'postcss-js': [ '4.1.0' ],
+280 silly audit   'postcss-import': [ '15.1.0' ],
+280 silly audit   'postcss-load-config': [ '6.0.1' ],
+280 silly audit   'postcss-nested': [ '6.2.0' ],
+280 silly audit   'postcss-selector-parser': [ '6.1.4' ],
+280 silly audit   'postcss-value-parser': [ '4.2.0' ],
+280 silly audit   'queue-microtask': [ '1.2.3' ],
+280 silly audit   protobufjs: [ '7.6.4' ],
+280 silly audit   react: [ '19.2.7' ],
+280 silly audit   re2js: [ '0.4.3' ],
+280 silly audit   'react-fast-compare': [ '3.2.2' ],
+280 silly audit   'react-helmet-async': [ '2.0.5' ],
+280 silly audit   'react-hook-form': [ '7.80.0' ],
+280 silly audit   'react-dom': [ '19.2.7' ],
+280 silly audit   'react-refresh': [ '0.18.0' ],
+280 silly audit   'react-router-dom': [ '7.18.0' ],
+280 silly audit   'react-router': [ '7.18.0' ],
+280 silly audit   readdirp: [ '3.6.0' ],
+280 silly audit   'read-cache': [ '1.0.0' ],
+280 silly audit   reusify: [ '1.1.0' ],
+280 silly audit   resolve: [ '1.22.12' ],
+280 silly audit   'run-parallel': [ '1.2.0' ],
+280 silly audit   semver: [ '6.3.1' ],
+280 silly audit   'require-directory': [ '2.1.1' ],
+280 silly audit   scheduler: [ '0.27.0' ],
+280 silly audit   'set-cookie-parser': [ '2.7.2' ],
+280 silly audit   rollup: [ '4.62.2' ],
+280 silly audit   shallowequal: [ '1.1.0' ],
+280 silly audit   'safe-buffer': [ '5.2.1' ],
+280 silly audit   'source-map-js': [ '1.2.1' ],
+280 silly audit   'string-width': [ '4.2.3' ],
+280 silly audit   'strip-ansi': [ '6.0.1' ],
+280 silly audit   'supports-preserve-symlinks-flag': [ '1.0.0' ],
+280 silly audit   sucrase: [ '3.35.1' ],
+280 silly audit   thenify: [ '3.3.1' ],
+280 silly audit   'thenify-all': [ '1.6.0' ],
+280 silly audit   tailwindcss: [ '3.4.19' ],
+280 silly audit   tinyglobby: [ '0.2.17' ],
+280 silly audit   'to-regex-range': [ '5.0.1' ],
+280 silly audit   'ts-interface-checker': [ '0.1.13' ],
+280 silly audit   tslib: [ '2.8.1' ],
+280 silly audit   'undici-types': [ '7.18.2' ],
+280 silly audit   'update-browserslist-db': [ '1.2.3' ],
+280 silly audit   typescript: [ '5.9.3' ],
+280 silly audit   'util-deprecate': [ '1.0.2' ],
+280 silly audit   'websocket-driver': [ '0.7.5' ],
+280 silly audit   vite: [ '7.3.5' ],
+280 silly audit   'websocket-extensions': [ '0.1.4' ],
+280 silly audit   'web-vitals': [ '4.2.4' ],
+280 silly audit   'wrap-ansi': [ '7.0.0' ],
+280 silly audit   y18n: [ '5.0.8' ],
+280 silly audit   yallist: [ '3.1.1' ],
+280 silly audit   'yargs-parser': [ '21.1.1' ],
+280 silly audit   yargs: [ '17.7.3' ],
+280 silly audit   '@alloc/quick-lru': [ '5.2.0' ],
+280 silly audit   '@babel/code-frame': [ '7.29.7' ],
+280 silly audit   '@babel/compat-data': [ '7.29.7' ],
+280 silly audit   '@babel/helper-globals': [ '7.29.7' ],
+280 silly audit   '@babel/generator': [ '7.29.7' ],
+280 silly audit   '@babel/helper-compilation-targets': [ '7.29.7' ],
+280 silly audit   '@babel/core': [ '7.29.7' ],
+280 silly audit   '@babel/helper-module-transforms': [ '7.29.7' ],
+280 silly audit   '@babel/helper-module-imports': [ '7.29.7' ],
+280 silly audit   '@babel/helper-plugin-utils': [ '7.29.7' ],
+280 silly audit   '@babel/helper-string-parser': [ '7.29.7' ],
+280 silly audit   '@babel/helper-validator-identifier': [ '7.29.7' ],
+280 silly audit   '@babel/helper-validator-option': [ '7.29.7' ],
+280 silly audit   '@babel/parser': [ '7.29.7' ],
+280 silly audit   '@babel/plugin-transform-react-jsx-self': [ '7.29.7' ],
+280 silly audit   '@babel/plugin-transform-react-jsx-source': [ '7.29.7' ],
+280 silly audit   '@babel/helpers': [ '7.29.7' ],
+280 silly audit   '@babel/template': [ '7.29.7' ],
+280 silly audit   '@firebase/ai': [ '2.13.1' ],
+280 silly audit   '@babel/types': [ '7.29.7' ],
+280 silly audit   '@firebase/analytics-types': [ '0.8.4' ],
+280 silly audit   '@firebase/analytics-compat': [ '0.2.28' ],
+280 silly audit   '@firebase/analytics': [ '0.10.22' ],
+280 silly audit   '@firebase/app-check': [ '0.12.0' ],
+280 silly audit   '@firebase/app-check-compat': [ '0.4.5' ],
+280 silly audit   '@firebase/app': [ '0.15.0' ],
+280 silly audit   '@firebase/app-check-interop-types': [ '0.3.4' ],
+280 silly audit   '@babel/traverse': [ '7.29.7' ],
+280 silly audit   '@firebase/app-check-types': [ '0.5.4' ],
+280 silly audit   '@firebase/app-compat': [ '0.5.14' ],
+280 silly audit   '@firebase/auth-interop-types': [ '0.2.5' ],
+280 silly audit   '@firebase/auth-compat': [ '0.6.8' ],
+280 silly audit   '@firebase/app-types': [ '0.9.5' ],
+280 silly audit   '@firebase/auth-types': [ '0.13.1' ],
+280 silly audit   '@firebase/component': [ '0.7.3' ],
+280 silly audit   '@firebase/auth': [ '1.13.3' ],
+280 silly audit   '@firebase/data-connect': [ '0.7.1' ],
+280 silly audit   '@firebase/database-compat': [ '2.1.4' ],
+280 silly audit   '@firebase/database': [ '1.1.3' ],
+280 silly audit   '@firebase/database-types': [ '1.0.20' ],
+280 silly audit   '@firebase/firestore-compat': [ '0.4.11' ],
+280 silly audit   '@firebase/firestore': [ '4.16.0' ],
+280 silly audit   '@firebase/firestore-types': [ '3.0.4' ],
+280 silly audit   '@firebase/functions-compat': [ '0.4.5' ],
+280 silly audit   '@firebase/functions-types': [ '0.6.4' ],
+280 silly audit   '@firebase/functions': [ '0.13.5' ],
+280 silly audit   '@firebase/installations': [ '0.6.22' ],
+280 silly audit   '@firebase/installations-compat': [ '0.2.22' ],
+280 silly audit   '@firebase/installations-types': [ '0.5.4' ],
+280 silly audit   '@firebase/logger': [ '0.5.1' ],
+280 silly audit   '@firebase/messaging': [ '0.13.0' ],
+280 silly audit   '@firebase/performance': [ '0.7.12' ],
+280 silly audit   '@firebase/messaging-compat': [ '0.2.27' ],
+280 silly audit   '@firebase/messaging-interop-types': [ '0.2.5' ],
+280 silly audit   '@firebase/performance-compat': [ '0.2.25' ],
+280 silly audit   '@firebase/performance-types': [ '0.2.4' ],
+280 silly audit   '@firebase/remote-config-compat': [ '0.2.26' ],
+280 silly audit   '@firebase/remote-config': [ '0.8.5' ],
+280 silly audit   '@firebase/storage-compat': [ '0.4.3' ],
+280 silly audit   '@firebase/remote-config-types': [ '0.5.1' ],
+280 silly audit   '@firebase/storage': [ '0.14.3' ],
+280 silly audit   '@firebase/storage-types': [ '0.8.4' ],
+280 silly audit   '@firebase/util': [ '1.15.1' ],
+280 silly audit   '@esbuild/win32-x64': [ '0.27.7' ],
+280 silly audit   '@firebase/webchannel-wrapper': [ '1.0.6' ],
+280 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+280 silly audit   '@jridgewell/remapping': [ '2.3.5' ],
+280 silly audit   '@grpc/proto-loader': [ '0.7.15' ],
+280 silly audit   '@grpc/grpc-js': [ '1.9.16' ],
+280 silly audit   '@jridgewell/sourcemap-codec': [ '1.5.5' ],
+280 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+280 silly audit   '@jridgewell/resolve-uri': [ '3.1.2' ],
+280 silly audit   '@nodelib/fs.scandir': [ '2.1.5' ],
+280 silly audit   '@nodelib/fs.stat': [ '2.0.5' ],
+280 silly audit   '@protobufjs/aspromise': [ '1.1.2' ],
+280 silly audit   '@nodelib/fs.walk': [ '1.2.8' ],
+280 silly audit   '@protobufjs/base64': [ '1.1.2' ],
+280 silly audit   '@protobufjs/codegen': [ '2.0.5' ],
+280 silly audit   '@protobufjs/eventemitter': [ '1.1.1' ],
+280 silly audit   '@protobufjs/fetch': [ '1.1.1' ],
+280 silly audit   '@protobufjs/utf8': [ '1.1.1' ],
+280 silly audit   '@rolldown/pluginutils': [ '1.0.0-rc.3' ],
+280 silly audit   '@protobufjs/float': [ '1.0.2' ],
+280 silly audit   '@protobufjs/path': [ '1.1.2' ],
+280 silly audit   '@types/babel__core': [ '7.20.5' ],
+280 silly audit   '@protobufjs/pool': [ '1.1.0' ],
+280 silly audit   '@types/babel__generator': [ '7.27.0' ],
+280 silly audit   '@types/babel__template': [ '7.4.4' ],
+280 silly audit   '@types/babel__traverse': [ '7.28.0' ],
+280 silly audit   '@rollup/rollup-win32-x64-msvc': [ '4.62.2' ],
+280 silly audit   '@types/estree': [ '1.0.9' ],
+280 silly audit   '@types/react': [ '19.2.17' ],
+280 silly audit   '@types/node': [ '24.13.2' ],
+280 silly audit   '@types/react-dom': [ '19.2.3' ],
+280 silly audit   '@vitejs/plugin-react': [ '5.2.0' ],
+280 silly audit   '@rollup/rollup-win32-x64-gnu': [ '4.62.2' ],
+280 silly audit   fsevents: [ '2.3.3' ],
+280 silly audit   '@esbuild/aix-ppc64': [ '0.27.7' ],
+280 silly audit   '@esbuild/android-arm': [ '0.27.7' ],
+280 silly audit   '@esbuild/android-arm64': [ '0.27.7' ],
+280 silly audit   '@esbuild/android-x64': [ '0.27.7' ],
+280 silly audit   '@esbuild/darwin-arm64': [ '0.27.7' ],
+280 silly audit   '@esbuild/darwin-x64': [ '0.27.7' ],
+280 silly audit   '@esbuild/freebsd-arm64': [ '0.27.7' ],
+280 silly audit   '@esbuild/freebsd-x64': [ '0.27.7' ],
+280 silly audit   '@esbuild/linux-arm': [ '0.27.7' ],
+280 silly audit   '@esbuild/linux-arm64': [ '0.27.7' ],
+280 silly audit   '@esbuild/linux-ia32': [ '0.27.7' ],
+280 silly audit   '@esbuild/linux-loong64': [ '0.27.7' ],
+280 silly audit   '@esbuild/linux-mips64el': [ '0.27.7' ],
+280 silly audit   '@esbuild/linux-ppc64': [ '0.27.7' ],
+280 silly audit   '@esbuild/linux-riscv64': [ '0.27.7' ],
+280 silly audit   '@esbuild/linux-s390x': [ '0.27.7' ],
+280 silly audit   '@esbuild/linux-x64': [ '0.27.7' ],
+280 silly audit   '@esbuild/netbsd-arm64': [ '0.27.7' ],
+280 silly audit   '@esbuild/netbsd-x64': [ '0.27.7' ],
+280 silly audit   '@esbuild/openbsd-arm64': [ '0.27.7' ],
+280 silly audit   '@esbuild/openbsd-x64': [ '0.27.7' ],
+280 silly audit   '@esbuild/openharmony-arm64': [ '0.27.7' ],
+280 silly audit   '@esbuild/sunos-x64': [ '0.27.7' ],
+280 silly audit   '@esbuild/win32-arm64': [ '0.27.7' ],
+280 silly audit   '@esbuild/win32-ia32': [ '0.27.7' ],
+280 silly audit   '@rollup/rollup-android-arm-eabi': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-android-arm64': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-darwin-arm64': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-darwin-x64': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-freebsd-arm64': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-freebsd-x64': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-arm-gnueabihf': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-arm-musleabihf': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-arm64-gnu': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-arm64-musl': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-loong64-gnu': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-loong64-musl': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-ppc64-gnu': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-ppc64-musl': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-riscv64-gnu': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-riscv64-musl': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-s390x-gnu': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-x64-gnu': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-linux-x64-musl': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-openbsd-x64': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-openharmony-arm64': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-win32-arm64-msvc': [ '4.62.2' ],
+280 silly audit   '@rollup/rollup-win32-ia32-msvc': [ '4.62.2' ]
+280 silly audit }
+281 silly packumentCache corgi:https://registry.npmjs.org/@grpc%2fproto-loader cache-miss
+282 silly packumentCache corgi:https://registry.npmjs.org/@babel%2fparser cache-miss
+283 silly packumentCache corgi:https://registry.npmjs.org/update-browserslist-db cache-miss
+284 silly packumentCache corgi:https://registry.npmjs.org/vite cache-miss
+285 silly packumentCache corgi:https://registry.npmjs.org/sucrase cache-miss
+286 silly packumentCache corgi:https://registry.npmjs.org/typescript cache-miss
+287 silly packumentCache corgi:https://registry.npmjs.org/semver cache-miss
+288 silly packumentCache corgi:https://registry.npmjs.org/tailwindcss cache-miss
+289 silly packumentCache corgi:https://registry.npmjs.org/rollup cache-miss
+290 silly packumentCache corgi:https://registry.npmjs.org/resolve cache-miss
+291 silly packumentCache corgi:https://registry.npmjs.org/nanoid cache-miss
+292 silly packumentCache corgi:https://registry.npmjs.org/loose-envify cache-miss
+293 silly packumentCache corgi:https://registry.npmjs.org/jiti cache-miss
+294 silly packumentCache corgi:https://registry.npmjs.org/json5 cache-miss
+295 silly packumentCache corgi:https://registry.npmjs.org/esbuild cache-miss
+296 silly packumentCache corgi:https://registry.npmjs.org/jsesc cache-miss
+297 silly packumentCache corgi:https://registry.npmjs.org/browserslist cache-miss
+298 silly packumentCache corgi:https://registry.npmjs.org/cssesc cache-miss
+299 silly packumentCache corgi:https://registry.npmjs.org/autoprefixer cache-miss
+300 silly packumentCache corgi:https://registry.npmjs.org/baseline-browser-mapping cache-miss
+301 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 813ms
+302 silly audit report {
+302 silly audit report   esbuild: [
+302 silly audit report     {
+302 silly audit report       id: 1120680,
+302 silly audit report       url: 'https://github.com/advisories/GHSA-g7r4-m6w7-qqqr',
+302 silly audit report       title: 'esbuild allows arbitrary file read when running the development server on Windows',
+302 silly audit report       severity: 'low',
+302 silly audit report       vulnerable_versions: '>=0.27.3 <0.28.1',
+302 silly audit report       cwe: [Array],
+302 silly audit report       cvss: [Object]
+302 silly audit report     }
+302 silly audit report   ]
+302 silly audit report }
+303 silly packumentCache corgi:https://registry.npmjs.org/esbuild cache-miss
+304 http cache https://registry.npmjs.org/vite 721ms (cache hit)
+305 silly packumentCache corgi:https://registry.npmjs.org/vite set size:2267606 disposed:false
+306 http cache https://registry.npmjs.org/esbuild 897ms (cache hit)
+307 silly packumentCache corgi:https://registry.npmjs.org/esbuild set size:887361 disposed:false
+308 http cache https://registry.npmjs.org/esbuild 1261ms (cache hit)
+309 silly packumentCache corgi:https://registry.npmjs.org/esbuild set size:887361 disposed:false
+310 silly packumentCache corgi:https://registry.npmjs.org/esbuild dispose
+311 silly packumentCache corgi:https://registry.npmjs.org/vite cache-miss
+312 http fetch GET 200 https://registry.npmjs.org/cssesc 2025ms (cache miss)
+313 silly packumentCache corgi:https://registry.npmjs.org/cssesc set size:undefined disposed:false
+314 http fetch GET 200 https://registry.npmjs.org/loose-envify 2049ms (cache miss)
+315 silly packumentCache corgi:https://registry.npmjs.org/loose-envify set size:undefined disposed:false
+316 http cache https://registry.npmjs.org/vite/-/vite-7.3.5.tgz 1267ms (cache hit)
+317 http cache https://registry.npmjs.org/esbuild/-/esbuild-0.27.7.tgz 1154ms (cache hit)
+318 http fetch GET 200 https://registry.npmjs.org/jsesc 2089ms (cache miss)
+319 silly packumentCache corgi:https://registry.npmjs.org/jsesc set size:undefined disposed:false
+320 http fetch GET 200 https://registry.npmjs.org/update-browserslist-db 2177ms (cache miss)
+321 silly packumentCache corgi:https://registry.npmjs.org/update-browserslist-db set size:undefined disposed:false
+322 http fetch GET 200 https://registry.npmjs.org/json5 2188ms (cache miss)
+323 silly packumentCache corgi:https://registry.npmjs.org/json5 set size:undefined disposed:false
+324 http fetch GET 200 https://registry.npmjs.org/baseline-browser-mapping 2230ms (cache miss)
+325 silly packumentCache corgi:https://registry.npmjs.org/baseline-browser-mapping set size:undefined disposed:false
+326 http cache https://registry.npmjs.org/vite 368ms (cache hit)
+327 silly packumentCache corgi:https://registry.npmjs.org/vite set size:2267606 disposed:false
+328 http cache https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz 453ms (cache hit)
+329 http fetch GET 200 https://registry.npmjs.org/resolve 2527ms (cache miss)
+330 silly packumentCache corgi:https://registry.npmjs.org/resolve set size:undefined disposed:false
+331 http cache https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz 481ms (cache hit)
+332 http cache https://registry.npmjs.org/jsesc/-/jsesc-3.1.0.tgz 488ms (cache hit)
+333 http fetch GET 200 https://registry.npmjs.org/@grpc%2fproto-loader 2649ms (cache miss)
+334 silly packumentCache corgi:https://registry.npmjs.org/@grpc%2fproto-loader set size:undefined disposed:false
+335 http cache https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.2.3.tgz 502ms (cache hit)
+336 http fetch GET 200 https://registry.npmjs.org/semver 2679ms (cache miss)
+337 silly packumentCache corgi:https://registry.npmjs.org/semver set size:undefined disposed:false
+338 http fetch GET 200 https://registry.npmjs.org/autoprefixer 2661ms (cache miss)
+339 silly packumentCache corgi:https://registry.npmjs.org/autoprefixer set size:undefined disposed:false
+340 http cache https://registry.npmjs.org/json5/-/json5-2.2.3.tgz 525ms (cache hit)
+341 http fetch GET 200 https://registry.npmjs.org/sucrase 2845ms (cache miss)
+342 silly packumentCache corgi:https://registry.npmjs.org/sucrase set size:undefined disposed:false
+343 http cache https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.10.38.tgz 724ms (cache hit)
+344 http fetch GET 200 https://registry.npmjs.org/nanoid 3086ms (cache miss)
+345 silly packumentCache corgi:https://registry.npmjs.org/nanoid set size:undefined disposed:false
+346 http fetch GET 200 https://registry.npmjs.org/jiti 3128ms (cache miss)
+347 silly packumentCache corgi:https://registry.npmjs.org/jiti set size:undefined disposed:false
+348 http cache https://registry.npmjs.org/resolve/-/resolve-1.22.12.tgz 702ms (cache hit)
+349 http fetch GET 200 https://registry.npmjs.org/browserslist 3285ms (cache miss)
+350 silly packumentCache corgi:https://registry.npmjs.org/browserslist set size:undefined disposed:false
+351 http cache https://registry.npmjs.org/semver/-/semver-6.3.1.tgz 699ms (cache hit)
+352 http cache https://registry.npmjs.org/autoprefixer/-/autoprefixer-10.5.0.tgz 712ms (cache hit)
+353 http cache https://registry.npmjs.org/sucrase/-/sucrase-3.35.1.tgz 725ms (cache hit)
+354 http fetch GET 200 https://registry.npmjs.org/@grpc/proto-loader/-/proto-loader-0.7.15.tgz 1083ms (cache revalidated)
+355 http fetch GET 200 https://registry.npmjs.org/@babel%2fparser 3745ms (cache miss)
+356 silly packumentCache corgi:https://registry.npmjs.org/@babel%2fparser set size:undefined disposed:false
+357 http cache https://registry.npmjs.org/jiti/-/jiti-1.21.7.tgz 788ms (cache hit)
+358 http cache https://registry.npmjs.org/nanoid/-/nanoid-3.3.15.tgz 867ms (cache hit)
+359 http cache https://registry.npmjs.org/browserslist/-/browserslist-4.28.4.tgz 786ms (cache hit)
+360 http fetch GET 200 https://registry.npmjs.org/@babel/parser/-/parser-7.29.7.tgz 648ms (cache revalidated)
+361 http fetch GET 200 https://registry.npmjs.org/rollup 5374ms (cache miss)
+362 silly packumentCache corgi:https://registry.npmjs.org/rollup set size:undefined disposed:false
+363 http cache https://registry.npmjs.org/rollup/-/rollup-4.62.2.tgz 93ms (cache hit)
+364 http fetch GET 200 https://registry.npmjs.org/tailwindcss 6067ms (cache miss)
+365 silly packumentCache corgi:https://registry.npmjs.org/tailwindcss set size:undefined disposed:false
+366 http cache https://registry.npmjs.org/tailwindcss/-/tailwindcss-3.4.19.tgz 228ms (cache hit)
+367 http fetch GET 200 https://registry.npmjs.org/typescript 6825ms (cache miss)
+368 silly packumentCache corgi:https://registry.npmjs.org/typescript set size:undefined disposed:false
+369 http cache https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz 365ms (cache hit)
+370 info run esbuild@0.27.7 postinstall node_modules/esbuild node install.js
+371 info run esbuild@0.27.7 postinstall { code: 0, signal: null }
+372 silly CHANGE node_modules/@grpc/proto-loader
+373 silly CHANGE node_modules/@babel/parser
+374 silly CHANGE node_modules/vite
+375 silly CHANGE node_modules/update-browserslist-db
+376 silly CHANGE node_modules/typescript
+377 silly CHANGE node_modules/sucrase
+378 silly CHANGE node_modules/tailwindcss
+379 silly CHANGE node_modules/semver
+380 silly CHANGE node_modules/rollup
+381 silly CHANGE node_modules/resolve
+382 silly CHANGE node_modules/nanoid
+383 silly CHANGE node_modules/loose-envify
+384 silly CHANGE node_modules/jiti
+385 silly CHANGE node_modules/json5
+386 silly CHANGE node_modules/jsesc
+387 silly CHANGE node_modules/esbuild
+388 silly CHANGE node_modules/cssesc
+389 silly CHANGE node_modules/browserslist
+390 silly CHANGE node_modules/baseline-browser-mapping
+391 silly CHANGE node_modules/autoprefixer
+392 verbose cwd C:\Users\adity\OneDrive\Documents\Porfolio
+393 verbose os Windows_NT 10.0.26200
+394 verbose node v24.16.0
+395 verbose npm  v11.13.0
+396 verbose exit 0
+397 info ok
