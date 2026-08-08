@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Loader2, Send, WandSparkles } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Send, WandSparkles } from "lucide-react";
 import { Button, Card, Input, Select, Textarea } from "./ui";
 import { useContent } from "../context/ContentContext";
 import { useAuth } from "../context/AuthContext";
@@ -23,7 +23,8 @@ const budgetOptions = [
 
 export function LeadForm({ source = "website" }: { source?: string }) {
   const { saveLead } = useContent();
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const {
     register,
@@ -44,30 +45,61 @@ export function LeadForm({ source = "website" }: { source?: string }) {
   });
 
   async function onSubmit(data: LeadInput) {
+    setStatus("idle");
+    setMessage("");
     setBusy(true);
-    await saveLead({ ...data, source });
-    reset();
-    setSubmitted(true);
-    setBusy(false);
-    window.setTimeout(() => setSubmitted(false), 4000);
+
+    try {
+      await saveLead({ ...data, source });
+      reset();
+      setStatus("success");
+      setMessage("Your enquiry was sent successfully. I’ll follow up shortly.");
+    } catch (error) {
+      console.error("Failed to save lead", error);
+      setStatus("error");
+      setMessage("Your enquiry could not be sent right now. Please try again or contact me directly by email.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
     <Card>
       <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
+        {status === "success" ? (
+          <div className="flex items-start gap-3 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            <p>{message}</p>
+          </div>
+        ) : null}
+        {status === "error" ? (
+          <div className="flex items-start gap-3 rounded-2xl border border-red-400/30 bg-red-500/10 p-4 text-sm text-red-200">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <p>{message}</p>
+          </div>
+        ) : null}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-text-secondary">
               Name
             </label>
-            <Input {...register("name", { required: "Your name is required" })} placeholder="Your name" />
+            <Input
+              {...register("name", { required: "Your name is required", minLength: { value: 2, message: "Please enter at least 2 characters" } })}
+              placeholder="Your name"
+            />
             {errors.name ? <p className="mt-2 text-xs text-red-300">{errors.name.message}</p> : null}
           </div>
           <div>
             <label className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-text-secondary">
               Email
             </label>
-            <Input {...register("email", { required: "Email is required" })} placeholder="you@company.com" />
+            <Input
+              {...register("email", {
+                required: "Email is required",
+                pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Please enter a valid email address" }
+              })}
+              placeholder="you@company.com"
+            />
             {errors.email ? <p className="mt-2 text-xs text-red-300">{errors.email.message}</p> : null}
           </div>
         </div>
@@ -76,7 +108,7 @@ export function LeadForm({ source = "website" }: { source?: string }) {
             <label className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-text-secondary">
               Phone
             </label>
-            <Input {...register("phone")} placeholder="+91..." />
+            <Input {...register("phone", { minLength: { value: 7, message: "Please enter a valid phone number" } })} placeholder="+91..." />
           </div>
           <div>
             <label className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-text-secondary">
@@ -104,7 +136,10 @@ export function LeadForm({ source = "website" }: { source?: string }) {
             Project brief
           </label>
           <Textarea
-            {...register("message", { required: "Tell me what you need" })}
+            {...register("message", {
+              required: "Tell me what you need",
+              minLength: { value: 20, message: "Please share a bit more detail so I can help properly" }
+            })}
             rows={5}
             placeholder="What are you building and what outcome do you want?"
           />
@@ -112,7 +147,7 @@ export function LeadForm({ source = "website" }: { source?: string }) {
         </div>
         <Button type="submit" className="w-full" disabled={busy}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-          {submitted ? "Request sent" : "Send enquiry"}
+          {busy ? "Sending..." : "Send enquiry"}
         </Button>
       </form>
     </Card>

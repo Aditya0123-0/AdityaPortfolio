@@ -6,6 +6,12 @@ import { LeadForm } from "../components/forms";
 import { Seo } from "../components/seo/Seo";
 import { whatsappUrl } from "../lib/utils";
 
+const businessHours = [
+  { day: "Monday - Friday", hours: "09:00 - 18:00" },
+  { day: "Saturday", hours: "10:00 - 14:00" },
+  { day: "Sunday", hours: "Closed" }
+];
+
 export function ContactPage() {
   const { content } = useContent();
   const data = content ?? initialSnapshot;
@@ -63,6 +69,19 @@ export function ContactPage() {
                     </p>
                   </div>
                 </Card>
+
+                <Card className="space-y-4">
+                  <SectionTitle eyebrow="Business hours" title="When I’m available." />
+                  <div className="space-y-3 text-sm text-text-secondary">
+                    {businessHours.map((item) => (
+                      <div key={item.day} className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                        <span>{item.day}</span>
+                        <span className="font-medium text-white">{item.hours}</span>
+                      </div>
+                    ))}
+                  </div>
+                </Card>
+
                 <Card className="overflow-hidden p-0">
                   <iframe
                     title="Location map"

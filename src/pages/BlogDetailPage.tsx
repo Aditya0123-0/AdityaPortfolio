@@ -1,7 +1,7 @@
+import { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { CalendarDays, Clock3, ArrowLeft, Tag } from "lucide-react";
-import { useContent } from "../context/ContentContext";
-import { initialSnapshot } from "../data/site";
+import { useBlog } from "../hooks/useBlog";
 import { Badge, Button, Card, Container, SectionTitle } from "../components/ui";
 import { BlogCard, ContentBody } from "../components/cards";
 import { formatDate } from "../lib/utils";
@@ -9,10 +9,13 @@ import { Seo } from "../components/seo/Seo";
 
 export function BlogDetailPage() {
   const { slug } = useParams();
-  const { content } = useContent();
-  const data = content ?? initialSnapshot;
-  const post = data.blogs.find((item) => item.slug === slug) ?? data.blogs[0];
-  const related = data.blogs.filter((item) => item.id !== post.id).slice(0, 3);
+  const { posts, getPostBySlug } = useBlog();
+  const post = getPostBySlug(slug ?? "") ?? posts[0] ?? null;
+
+  const related = useMemo(() => {
+    if (!post) return [];
+    return posts.filter((item) => item.id !== post.id).slice(0, 3);
+  }, [post, posts]);
 
   if (!post) return null;
 
@@ -70,9 +73,7 @@ export function BlogDetailPage() {
             </Card>
             <Card>
               <SectionTitle eyebrow="Next step" title="Need this kind of build?" />
-              <p className="mt-4 text-sm leading-7 text-text-secondary">
-                The site architecture is ready for content-led growth, lead generation, and future product features.
-              </p>
+              <p className="mt-4 text-sm leading-7 text-text-secondary">The site architecture is ready for content-led growth, lead generation, and future product features.</p>
               <Button as="link" href="/contact" className="mt-5">
                 Start a project
               </Button>

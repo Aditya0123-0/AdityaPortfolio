@@ -89,7 +89,7 @@ export function ProjectCard({ project }: { project: Project }) {
             ))}
           </div>
           <div className="mt-auto flex flex-wrap gap-3">
-            <Button as="link" href={`/projects/${project.slug}`} variant="secondary">
+            <Button as="link" href={`/project/${project.slug}`} variant="secondary">
               Case Study <ArrowUpRight className="h-4 w-4" />
             </Button>
             <a

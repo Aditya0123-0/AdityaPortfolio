@@ -1,5 +1,6 @@
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Sparkles } from "lucide-react";
 import { navItems } from "../../data/site";
 import { useContent } from "../../context/ContentContext";
 import { Container, Badge } from "../ui";
@@ -9,15 +10,21 @@ export function Footer() {
   const settings = content?.settings;
 
   return (
-    <footer className="border-t border-white/5 bg-black/20">
-      <Container className="grid gap-8 py-14 lg:grid-cols-[1.4fr,0.8fr,0.8fr]">
+    <motion.footer
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.35 }}
+      className="border-t border-white/10 bg-black/20 backdrop-blur-xl"
+    >
+      <Container className="grid gap-8 py-14 lg:grid-cols-[1.2fr,0.7fr,0.8fr]">
         <div className="space-y-5">
           <div className="flex items-center gap-3">
-            <div className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/5">
-              <span className="font-display text-lg font-semibold text-brand-400">AW</span>
+            <div className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/5 shadow-glow">
+              <Sparkles className="h-5 w-5 text-brand-400" />
             </div>
             <div>
-              <p className="font-display text-xl font-semibold">Aditya Wadkar</p>
+              <p className="font-display text-xl font-semibold text-white">Aditya Wadkar</p>
               <p className="text-sm text-text-secondary">Former Volvo Group Software Engineer</p>
             </div>
           </div>
@@ -33,18 +40,17 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 font-display text-lg font-semibold">Navigate</h3>
+          <h3 className="mb-4 font-display text-lg font-semibold text-white">Services</h3>
           <div className="grid gap-3 text-sm text-text-secondary">
-            {navItems.map((item) => (
-              <Link key={item.href} to={item.href} className="transition hover:text-white">
-                {item.label}
-              </Link>
-            ))}
+            <Link to="/services" className="transition hover:text-white">Website Development</Link>
+            <Link to="/services" className="transition hover:text-white">Web Applications</Link>
+            <Link to="/pricing" className="transition hover:text-white">Pricing</Link>
+            <Link to="/contact" className="transition hover:text-white">Get in touch</Link>
           </div>
         </div>
 
         <div className="space-y-4">
-          <h3 className="font-display text-lg font-semibold">Contact</h3>
+          <h3 className="font-display text-lg font-semibold text-white">Quick links</h3>
           <div className="space-y-3 text-sm text-text-secondary">
             <p className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-brand-400" />
@@ -54,18 +60,16 @@ export function Footer() {
               <MapPin className="h-4 w-4 text-brand-400" />
               {settings?.location}
             </p>
-            <p className="flex items-center gap-2">
-              <Github className="h-4 w-4 text-brand-400" />
-              <a href={settings?.githubUrl} target="_blank" rel="noreferrer" className="transition hover:text-white">
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a href={settings?.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 transition hover:border-brand-400/40 hover:text-white">
+                <Github className="h-4 w-4 text-brand-400" />
                 GitHub
               </a>
-            </p>
-            <p className="flex items-center gap-2">
-              <Linkedin className="h-4 w-4 text-brand-400" />
-              <a href={settings?.linkedinUrl} target="_blank" rel="noreferrer" className="transition hover:text-white">
+              <a href={settings?.linkedinUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 transition hover:border-brand-400/40 hover:text-white">
+                <Linkedin className="h-4 w-4 text-brand-400" />
                 LinkedIn
               </a>
-            </p>
+            </div>
           </div>
         </div>
       </Container>
@@ -75,6 +79,6 @@ export function Footer() {
           <p>Built for client acquisition, enterprise credibility, and content-led growth.</p>
         </Container>
       </div>
-    </footer>
+    </motion.footer>
   );
 }

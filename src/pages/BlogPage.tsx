@@ -1,25 +1,13 @@
-import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
-import { useContent } from "../context/ContentContext";
-import { initialSnapshot } from "../data/site";
-import { Badge, Container, Input, Reveal, SectionTitle } from "../components/ui";
-import { BlogCard } from "../components/cards";
+import { Badge, Container, SectionTitle } from "../components/ui";
 import { Seo } from "../components/seo/Seo";
+import { useBlog } from "../hooks/useBlog";
+import { BlogFilters } from "../components/blog/BlogFilters";
+import { BlogGrid } from "../components/blog/BlogGrid";
+import { BlogCard } from "../components/cards";
+import { Reveal } from "../components/ui";
 
 export function BlogPage() {
-  const { content } = useContent();
-  const data = content ?? initialSnapshot;
-  const categories = ["All", ...new Set(data.blogs.map((post) => post.category))];
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [query, setQuery] = useState("");
-
-  const posts = useMemo(() => {
-    return data.blogs.filter((post) => {
-      const matchesCategory = activeCategory === "All" || post.category === activeCategory;
-      const haystack = [post.title, post.excerpt, post.tags.join(" ")].join(" ").toLowerCase();
-      return matchesCategory && haystack.includes(query.toLowerCase());
-    });
-  }, [activeCategory, data.blogs, query]);
+  const { filteredPosts, featuredPosts, categories, tags, activeCategory, query, activeTag, loading, setActiveCategory, setQuery, setActiveTag } = useBlog();
 
   return (
     <>
@@ -34,32 +22,33 @@ export function BlogPage() {
             </p>
           </div>
 
-          <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap gap-2">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`rounded-full border px-4 py-2 text-sm transition ${
-                    activeCategory === category
-                      ? "border-brand-400/40 bg-brand-500/15 text-white"
-                      : "border-white/10 bg-white/5 text-text-secondary hover:text-white"
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-            <div className="relative max-w-sm">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-              <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search articles" className="pl-10" />
-            </div>
-          </div>
+          <BlogFilters
+            categories={categories}
+            tags={tags}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+            activeTag={activeTag}
+            onTagChange={setActiveTag}
+            query={query}
+            onQueryChange={setQuery}
+          />
 
+          {loading ? (
+            <div className="mt-10 rounded-[2rem] border border-white/10 bg-white/5 p-10 text-center text-text-secondary">
+              Loading blog posts...
+            </div>
+          ) : (
+            <BlogGrid posts={filteredPosts} />
+          )}
+        </Container>
+      </section>
+
+      <section className="section-surface">
+        <Container className="py-16 lg:py-24">
+          <SectionTitle eyebrow="Featured articles" title="A curated starting point for readers who want the clearest signal first." description="These articles represent the most practical and useful pieces of thinking in the library." />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {posts.map((post) => (
-              <Reveal key={post.id}>
+            {featuredPosts.map((post, index) => (
+              <Reveal key={post.id} delay={index * 0.04}>
                 <BlogCard post={post} />
               </Reveal>
             ))}

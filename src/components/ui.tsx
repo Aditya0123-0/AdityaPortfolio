@@ -1,4 +1,5 @@
 import type {
+  AnchorHTMLAttributes,
   ButtonHTMLAttributes,
   InputHTMLAttributes,
   ReactNode,
@@ -9,6 +10,43 @@ import { cn } from "../lib/utils";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
+type ButtonVariant = "primary" | "secondary" | "ghost" | "glass";
+type ButtonSize = "sm" | "md" | "lg";
+
+type BadgeVariant = "default" | "accent" | "success" | "warning" | "danger";
+
+type CardVariant = "default" | "elevated" | "glass";
+
+const buttonBase =
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 disabled:cursor-not-allowed disabled:opacity-60";
+
+const buttonVariants: Record<ButtonVariant, string> = {
+  primary: "bg-brand-500 text-white shadow-glow hover:bg-brand-400",
+  secondary: "border border-white/10 bg-white/5 text-text-primary hover:bg-white/10",
+  ghost: "bg-transparent text-text-secondary hover:text-text-primary hover:bg-white/5",
+  glass: "border border-white/10 bg-white/10 text-white backdrop-blur-md hover:bg-white/15"
+};
+
+const buttonSizes: Record<ButtonSize, string> = {
+  sm: "px-3.5 py-2 text-sm",
+  md: "px-5 py-3 text-sm",
+  lg: "px-6 py-3.5 text-base"
+};
+
+const badgeVariants: Record<BadgeVariant, string> = {
+  default: "border-white/10 bg-white/5 text-text-secondary",
+  accent: "border-brand-400/30 bg-brand-500/15 text-brand-300",
+  success: "border-emerald-400/30 bg-emerald-500/15 text-emerald-300",
+  warning: "border-amber-400/30 bg-amber-500/15 text-amber-300",
+  danger: "border-rose-400/30 bg-rose-500/15 text-rose-300"
+};
+
+const cardVariants: Record<CardVariant, string> = {
+  default: "border border-white/10 bg-ink-900/70 shadow-lg backdrop-blur-xl",
+  elevated: "border border-white/10 bg-ink-900/80 shadow-xl backdrop-blur-xl",
+  glass: "border border-white/10 bg-white/10 shadow-md backdrop-blur-2xl"
+};
+
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)}>{children}</div>;
 }
@@ -16,14 +54,18 @@ export function Container({ children, className }: { children: ReactNode; classN
 export function SectionTitle({
   eyebrow,
   title,
-  description
+  description,
+  align = "left"
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
+  align?: "left" | "center";
 }) {
+  const alignment = align === "center" ? "mx-auto text-center" : "text-left";
+
   return (
-    <div className="max-w-3xl">
+    <div className={cn("max-w-3xl", alignment)}>
       {eyebrow ? (
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-400">{eyebrow}</p>
       ) : null}
@@ -33,74 +75,75 @@ export function SectionTitle({
   );
 }
 
-export function Badge({ children, className }: { children: ReactNode; className?: string }) {
+export function Badge({
+  children,
+  className,
+  variant = "default"
+}: {
+  children: ReactNode;
+  className?: string;
+  variant?: BadgeVariant;
+}) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-text-secondary backdrop-blur",
-        className
-      )}
-    >
+    <span className={cn("inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium backdrop-blur", badgeVariants[variant], className)}>
       {children}
     </span>
   );
 }
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "glass";
-
 export function Button({
   children,
   className,
   variant = "primary",
+  size = "md",
   as = "button",
   href,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & {
-  children: ReactNode;
-  className?: string;
-  variant?: ButtonVariant;
-  as?: "button" | "link";
-  href?: string;
-}) {
-  const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950";
-  const variants: Record<ButtonVariant, string> = {
-    primary: "bg-brand-500 text-white shadow-glow hover:bg-brand-400",
-    secondary: "border border-white/10 bg-white/5 text-text-primary hover:bg-white/10",
-    ghost: "bg-transparent text-text-secondary hover:text-text-primary hover:bg-white/5",
-    glass: "border border-white/10 bg-white/10 text-white backdrop-blur-md hover:bg-white/15"
-  };
+}: ButtonHTMLAttributes<HTMLButtonElement> &
+  AnchorHTMLAttributes<HTMLAnchorElement> & {
+    children: ReactNode;
+    className?: string;
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    as?: "button" | "link";
+    href?: string;
+  }) {
+  const classes = cn(buttonBase, buttonVariants[variant], buttonSizes[size], className);
 
   if (as === "link" && href) {
     const isExternal = /^(https?:|mailto:|tel:|\/\/)/.test(href);
     if (isExternal) {
       return (
-        <a className={cn(base, variants[variant], className)} href={href}>
+        <a className={classes} href={href}>
           {children}
         </a>
       );
     }
 
     return (
-      <Link className={cn(base, variants[variant], className)} to={href}>
+      <Link className={classes} to={href}>
         {children}
       </Link>
     );
   }
 
   return (
-    <button className={cn(base, variants[variant], className)} {...props}>
+    <button className={classes} {...props}>
       {children}
     </button>
   );
 }
 
-export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn("rounded-2xl border border-white/10 bg-ink-900/70 p-6 shadow-lg backdrop-blur-xl", className)}>
-      {children}
-    </div>
-  );
+export function Card({
+  children,
+  className,
+  variant = "default"
+}: {
+  children: ReactNode;
+  className?: string;
+  variant?: CardVariant;
+}) {
+  return <div className={cn("rounded-2xl p-6", cardVariants[variant], className)}>{children}</div>;
 }
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {

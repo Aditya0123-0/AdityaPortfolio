@@ -1,28 +1,26 @@
+import { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Github, CheckCircle2 } from "lucide-react";
-import { useContent } from "../context/ContentContext";
-import { initialSnapshot } from "../data/site";
+import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Github } from "lucide-react";
+import { usePortfolio } from "../hooks/usePortfolio";
 import { Badge, Button, Card, Container, SectionTitle } from "../components/ui";
 import { ProjectCard, StatCard } from "../components/cards";
 import { Seo } from "../components/seo/Seo";
 
 export function ProjectDetailPage() {
   const { slug } = useParams();
-  const { content } = useContent();
-  const data = content ?? initialSnapshot;
-  const project = data.projects.find((item) => item.slug === slug) ?? data.projects[0];
-  const related = data.projects.filter((item) => item.id !== project.id).slice(0, 3);
+  const { projects, getProjectBySlug } = usePortfolio();
+  const project = getProjectBySlug(slug ?? "") ?? projects[0] ?? null;
+
+  const related = useMemo(() => {
+    if (!project) return [];
+    return projects.filter((item) => item.id !== project.id).slice(0, 3);
+  }, [project, projects]);
 
   if (!project) return null;
 
   return (
     <>
-      <Seo
-        title={project.title}
-        description={project.summary}
-        image={project.imageUrl}
-        type="article"
-      />
+      <Seo title={project.title} description={project.summary} image={project.imageUrl} type="article" />
 
       <section>
         <Container className="py-10 lg:py-14">
@@ -90,7 +88,7 @@ export function ProjectDetailPage() {
             </div>
           </div>
           <div className="space-y-5">
-            <SectionTitle eyebrow="Stack" title="Technologies used." />
+            <SectionTitle eyebrow="Case study" title="What made the build work." />
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <Badge key={tech}>{tech}</Badge>
@@ -108,7 +106,12 @@ export function ProjectDetailPage() {
 
       <section className="section-surface">
         <Container className="py-16 lg:py-24">
-          <SectionTitle eyebrow="Related work" title="Other projects worth a look." />
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <SectionTitle eyebrow="Related work" title="Other projects worth a look." />
+            <Button as="link" href="/portfolio" variant="secondary">
+              View all projects <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {related.map((item) => (
               <ProjectCard key={item.id} project={item} />

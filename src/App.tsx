@@ -5,6 +5,9 @@ import { PublicLayout } from "./components/layout/PublicLayout";
 import { Seo } from "./components/seo/Seo";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
 import { PageLoader } from "./components/ui";
+import { ProtectedAdminRoute } from "./components/routing/ProtectedAdminRoute";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { ErrorPage } from "./pages/ErrorPage";
 
 const HomePage = lazy(() => import("./pages/HomePage").then((module) => ({ default: module.HomePage })));
 const ServicesPage = lazy(() => import("./pages/ServicesPage").then((module) => ({ default: module.ServicesPage })));
@@ -32,6 +35,10 @@ function RouteAnimator({ children }: { children: React.ReactNode }) {
   );
 }
 
+function withRouteAnimation(element: React.ReactNode) {
+  return <RouteAnimator>{element}</RouteAnimator>;
+}
+
 export default function App() {
   const location = useLocation();
 
@@ -47,82 +54,29 @@ export default function App() {
         <Suspense fallback={<PageLoader />}>
           <Routes location={location} key={location.pathname}>
             <Route element={<PublicLayout />}>
-              <Route
-                index
-                element={
-                  <RouteAnimator>
-                    <HomePage />
-                  </RouteAnimator>
-                }
-              />
-              <Route
-                path="/services"
-                element={
-                  <RouteAnimator>
-                    <ServicesPage />
-                  </RouteAnimator>
-                }
-              />
-              <Route
-                path="/portfolio"
-                element={
-                  <RouteAnimator>
-                    <PortfolioPage />
-                  </RouteAnimator>
-                }
-              />
-              <Route
-                path="/projects/:slug"
-                element={
-                  <RouteAnimator>
-                    <ProjectDetailPage />
-                  </RouteAnimator>
-                }
-              />
-              <Route
-                path="/pricing"
-                element={
-                  <RouteAnimator>
-                    <PricingPage />
-                  </RouteAnimator>
-                }
-              />
-              <Route
-                path="/blog"
-                element={
-                  <RouteAnimator>
-                    <BlogPage />
-                  </RouteAnimator>
-                }
-              />
-              <Route
-                path="/blog/:slug"
-                element={
-                  <RouteAnimator>
-                    <BlogDetailPage />
-                  </RouteAnimator>
-                }
-              />
-              <Route
-                path="/about"
-                element={
-                  <RouteAnimator>
-                    <AboutPage />
-                  </RouteAnimator>
-                }
-              />
-              <Route
-                path="/contact"
-                element={
-                  <RouteAnimator>
-                    <ContactPage />
-                  </RouteAnimator>
-                }
-              />
+              <Route index element={withRouteAnimation(<HomePage />)} />
+              <Route path="/services" element={withRouteAnimation(<ServicesPage />)} />
+              <Route path="/portfolio" element={withRouteAnimation(<PortfolioPage />)} />
+              <Route path="/project/:slug" element={withRouteAnimation(<ProjectDetailPage />)} />
+              <Route path="/pricing" element={withRouteAnimation(<PricingPage />)} />
+              <Route path="/blog" element={withRouteAnimation(<BlogPage />)} />
+              <Route path="/blog/:slug" element={withRouteAnimation(<BlogDetailPage />)} />
+              <Route path="/about" element={withRouteAnimation(<AboutPage />)} />
+              <Route path="/contact" element={withRouteAnimation(<ContactPage />)} />
             </Route>
+
             <Route path="/admin/login" element={<AdminLoginPage />} />
-            <Route path="/admin/*" element={<AdminPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route element={<ProtectedAdminRoute />}>
+              <Route path="/admin" element={withRouteAnimation(<AdminPage />)} />
+              <Route path="/admin/projects" element={withRouteAnimation(<AdminPage />)} />
+              <Route path="/admin/blogs" element={withRouteAnimation(<AdminPage />)} />
+              <Route path="/admin/testimonials" element={withRouteAnimation(<AdminPage />)} />
+              <Route path="/admin/leads" element={withRouteAnimation(<AdminPage />)} />
+              <Route path="/admin/settings" element={withRouteAnimation(<AdminPage />)} />
+            </Route>
+
+            <Route path="/error" element={<ErrorPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </AnimatePresence>

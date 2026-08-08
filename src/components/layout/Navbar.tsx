@@ -26,7 +26,14 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className={isScrolled ? "border-b border-white/10 bg-ink-950/85 backdrop-blur-xl" : "bg-transparent"}>
+      <motion.div
+        initial={false}
+        animate={{
+          backgroundColor: isScrolled ? "rgba(2, 6, 23, 0.84)" : "rgba(2, 6, 23, 0)"
+        }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        className={isScrolled ? "border-b border-white/10 backdrop-blur-xl" : "bg-transparent"}
+      >
         <Container className="flex items-center justify-between py-4">
           <Link to="/" className="flex items-center gap-3">
             <div className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/5 shadow-glow">
@@ -65,21 +72,21 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white shadow-sm lg:hidden"
             aria-label="Toggle navigation menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </Container>
-      </div>
+      </motion.div>
 
       <AnimatePresence>
         {open ? (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
             className="fixed inset-0 z-40 bg-ink-950/95 backdrop-blur-xl lg:hidden"
           >
             <Container className="flex h-full flex-col py-6">

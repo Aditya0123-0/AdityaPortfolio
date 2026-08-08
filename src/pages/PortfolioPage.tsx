@@ -1,26 +1,13 @@
-import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
-import { useContent } from "../context/ContentContext";
-import { initialSnapshot } from "../data/site";
-import { Badge, Button, Container, Input, Reveal, SectionTitle } from "../components/ui";
-import { ProjectCard } from "../components/cards";
+import { Badge, Container, SectionTitle } from "../components/ui";
 import { Seo } from "../components/seo/Seo";
+import { usePortfolio } from "../hooks/usePortfolio";
+import { PortfolioFilters } from "../components/portfolio/PortfolioFilters";
+import { PortfolioGrid } from "../components/portfolio/PortfolioGrid";
+import { ProjectCard } from "../components/cards";
+import { Reveal } from "../components/ui";
 
 export function PortfolioPage() {
-  const { content } = useContent();
-  const data = content ?? initialSnapshot;
-  const categories = ["All", ...new Set(data.projects.map((project) => project.category))];
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [query, setQuery] = useState("");
-
-  const filtered = useMemo(() => {
-    return data.projects.filter((project) => {
-      const matchesCategory = activeCategory === "All" || project.category === activeCategory;
-      const haystack = [project.title, project.summary, project.description, project.technologies.join(" ")].join(" ").toLowerCase();
-      const matchesQuery = haystack.includes(query.toLowerCase());
-      return matchesCategory && matchesQuery;
-    });
-  }, [activeCategory, data.projects, query]);
+  const { filteredProjects, featuredProjects, categories, activeCategory, query, featuredOnly, loading, setActiveCategory, setQuery, setFeaturedOnly } = usePortfolio();
 
   return (
     <>
@@ -39,37 +26,36 @@ export function PortfolioPage() {
             </p>
           </div>
 
-          <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap gap-2">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`rounded-full border px-4 py-2 text-sm transition ${
-                    activeCategory === category
-                      ? "border-brand-400/40 bg-brand-500/15 text-white"
-                      : "border-white/10 bg-white/5 text-text-secondary hover:text-white"
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-            <div className="relative max-w-sm">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
-              <Input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search projects"
-                className="pl-10"
-              />
-            </div>
-          </div>
+          <PortfolioFilters
+            categories={categories}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+            query={query}
+            onQueryChange={setQuery}
+            featuredOnly={featuredOnly}
+            onFeaturedOnlyChange={setFeaturedOnly}
+          />
 
+          {loading ? (
+            <div className="mt-10 rounded-[2rem] border border-white/10 bg-white/5 p-10 text-center text-text-secondary">
+              Loading portfolio content...
+            </div>
+          ) : (
+            <PortfolioGrid projects={filteredProjects} />
+          )}
+        </Container>
+      </section>
+
+      <section className="section-surface">
+        <Container className="py-16 lg:py-24">
+          <SectionTitle
+            eyebrow="Featured work"
+            title="A curated snapshot of the work that best represents the approach."
+            description="These featured projects are a strong starting point for clients who want a quick read on quality, depth, and execution."
+          />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {filtered.map((project) => (
-              <Reveal key={project.id}>
+            {featuredProjects.map((project, index) => (
+              <Reveal key={project.id} delay={index * 0.04}>
                 <ProjectCard project={project} />
               </Reveal>
             ))}

@@ -1,13 +1,14 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   FolderKanban,
   FileText,
   LayoutDashboard,
-  MessageSquareText,
-  PencilLine,
   Plus,
   Save,
+  Search,
   ShieldCheck,
   Star,
   Trash2,
@@ -121,6 +122,36 @@ function splitMetrics(value: string) {
       value: (metricValue ?? "").trim()
     };
   });
+}
+
+const ADMIN_PAGE_SIZE = 6;
+
+function PaginationControls({
+  page,
+  totalPages,
+  onPageChange
+}: {
+  page: number;
+  totalPages: number;
+  onPageChange: (nextPage: number) => void;
+}) {
+  if (totalPages <= 1) return null;
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+      <p className="text-sm text-text-secondary">Page {page} of {totalPages}</p>
+      <div className="flex items-center gap-2">
+        <Button type="button" variant="secondary" size="sm" onClick={() => onPageChange(Math.max(1, page - 1))} disabled={page === 1}>
+          <ChevronLeft className="h-4 w-4" />
+          Prev
+        </Button>
+        <Button type="button" variant="secondary" size="sm" onClick={() => onPageChange(Math.min(totalPages, page + 1))} disabled={page === totalPages}>
+          Next
+          <ChevronRight className="h-4 w-4" />
+        </Button>
+      </div>
+    </div>
+  );
 }
 
 export function AdminPage() {
@@ -251,14 +282,53 @@ function ProjectsPanel({
   onDelete: (id: string) => Promise<void>;
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(projects[0]?.id ?? null);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | ProjectInput["status"]>("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [page, setPage] = useState(1);
   const selected = projects.find((project) => project.id === selectedId) ?? null;
   const { register, handleSubmit, reset } = useForm<ProjectEditorValues>({
     defaultValues: selected ? projectToEditor(selected) : emptyProjectEditorValues
   });
 
+  const filteredProjects = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return projects.filter((project) => {
+      const matchesQuery =
+        !normalizedQuery ||
+        [project.title, project.summary, project.category, project.client].some((value) => value.toLowerCase().includes(normalizedQuery));
+      const matchesStatus = statusFilter === "all" || project.status === statusFilter;
+      const matchesCategory = categoryFilter === "all" || project.category === categoryFilter;
+      return matchesQuery && matchesStatus && matchesCategory;
+    });
+  }, [categoryFilter, projects, query, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ADMIN_PAGE_SIZE));
+  const pageProjects = filteredProjects.slice((page - 1) * ADMIN_PAGE_SIZE, page * ADMIN_PAGE_SIZE);
+
   useEffect(() => {
     reset(selected ? projectToEditor(selected) : emptyProjectEditorValues);
   }, [reset, selected]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, statusFilter, categoryFilter]);
+
+  useEffect(() => {
+    if (page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [page, totalPages]);
+
+  useEffect(() => {
+    if (!pageProjects.length) {
+      setSelectedId(null);
+      return;
+    }
+    if (!pageProjects.some((project) => project.id === selectedId)) {
+      setSelectedId(pageProjects[0].id);
+    }
+  }, [pageProjects, selectedId]);
 
   async function onSubmit(formData: ProjectEditorValues) {
     await onSave({
@@ -270,9 +340,11 @@ function ProjectsPanel({
     setSelectedId(null);
   }
 
+  const categories = Array.from(new Set(projects.map((project) => project.category).filter(Boolean)));
+
   return (
     <Card className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-text-secondary">Projects</p>
           <h2 className="mt-2 font-display text-2xl font-semibold text-white">Manage portfolio case studies</h2>
@@ -283,9 +355,31 @@ function ProjectsPanel({
         </Button>
       </div>
 
+      <div className="grid gap-3 md:grid-cols-[1.2fr,0.8fr,0.8fr]">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
+          <Input value={query} onChange={(event) => setQuery(event.target.value)} className="pl-9" placeholder="Search projects" />
+        </div>
+        <Select
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value as "all" | ProjectInput["status"])}
+          options={[{ label: "All statuses", value: "all" }, ...statusOptions]}
+        />
+        <Select
+          value={categoryFilter}
+          onChange={(event) => setCategoryFilter(event.target.value)}
+          options={[{ label: "All categories", value: "all" }, ...categories.map((category) => ({ label: category, value: category }))]}
+        />
+      </div>
+
+      <div className="flex items-center justify-between gap-3 text-sm text-text-secondary">
+        <p>{filteredProjects.length} project{filteredProjects.length === 1 ? "" : "s"} found</p>
+        <p>Showing {pageProjects.length} on this page</p>
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-[0.38fr,0.62fr]">
         <div className="space-y-3">
-          {projects.map((project) => (
+          {pageProjects.map((project) => (
             <button
               key={project.id}
               type="button"
@@ -300,6 +394,7 @@ function ProjectsPanel({
               <p className="mt-1 text-xs text-text-secondary">{project.category}</p>
             </button>
           ))}
+          {pageProjects.length ? <PaginationControls page={page} totalPages={totalPages} onPageChange={setPage} /> : null}
         </div>
 
         <form className="grid gap-4" onSubmit={handleSubmit(onSubmit)}>
@@ -361,14 +456,53 @@ function BlogsPanel({
   onDelete: (id: string) => Promise<void>;
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(blogs[0]?.id ?? null);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | BlogInput["status"]>("all");
+  const [featuredFilter, setFeaturedFilter] = useState<"all" | "featured">("all");
+  const [page, setPage] = useState(1);
   const selected = blogs.find((blog) => blog.id === selectedId) ?? null;
   const { register, handleSubmit, reset } = useForm<BlogEditorValues>({
     defaultValues: selected ? blogToEditor(selected) : emptyBlogEditorValues
   });
 
+  const filteredBlogs = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return blogs.filter((blog) => {
+      const matchesQuery =
+        !normalizedQuery ||
+        [blog.title, blog.category, blog.author, blog.excerpt].some((value) => value.toLowerCase().includes(normalizedQuery));
+      const matchesStatus = statusFilter === "all" || blog.status === statusFilter;
+      const matchesFeatured = featuredFilter === "all" || (featuredFilter === "featured" && blog.featured);
+      return matchesQuery && matchesStatus && matchesFeatured;
+    });
+  }, [blogs, featuredFilter, query, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredBlogs.length / ADMIN_PAGE_SIZE));
+  const pageBlogs = filteredBlogs.slice((page - 1) * ADMIN_PAGE_SIZE, page * ADMIN_PAGE_SIZE);
+
   useEffect(() => {
     reset(selected ? blogToEditor(selected) : emptyBlogEditorValues);
   }, [reset, selected]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, statusFilter, featuredFilter]);
+
+  useEffect(() => {
+    if (page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [page, totalPages]);
+
+  useEffect(() => {
+    if (!pageBlogs.length) {
+      setSelectedId(null);
+      return;
+    }
+    if (!pageBlogs.some((blog) => blog.id === selectedId)) {
+      setSelectedId(pageBlogs[0].id);
+    }
+  }, [pageBlogs, selectedId]);
 
   async function onSubmit(formData: BlogEditorValues) {
     await onSave({
@@ -380,7 +514,7 @@ function BlogsPanel({
 
   return (
     <Card className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-text-secondary">Blogs</p>
           <h2 className="mt-2 font-display text-2xl font-semibold text-white">Manage articles and SEO copy</h2>
@@ -391,9 +525,31 @@ function BlogsPanel({
         </Button>
       </div>
 
+      <div className="grid gap-3 md:grid-cols-[1.2fr,0.8fr,0.8fr]">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
+          <Input value={query} onChange={(event) => setQuery(event.target.value)} className="pl-9" placeholder="Search posts" />
+        </div>
+        <Select
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value as "all" | BlogInput["status"])}
+          options={[{ label: "All statuses", value: "all" }, ...statusOptions]}
+        />
+        <Select
+          value={featuredFilter}
+          onChange={(event) => setFeaturedFilter(event.target.value as "all" | "featured")}
+          options={[{ label: "All posts", value: "all" }, { label: "Featured only", value: "featured" }]}
+        />
+      </div>
+
+      <div className="flex items-center justify-between gap-3 text-sm text-text-secondary">
+        <p>{filteredBlogs.length} post{filteredBlogs.length === 1 ? "" : "s"} found</p>
+        <p>Showing {pageBlogs.length} on this page</p>
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-[0.38fr,0.62fr]">
         <div className="space-y-3">
-          {blogs.map((blog) => (
+          {pageBlogs.map((blog) => (
             <button
               key={blog.id}
               type="button"
@@ -408,6 +564,7 @@ function BlogsPanel({
               <p className="mt-1 text-xs text-text-secondary">{blog.category}</p>
             </button>
           ))}
+          {pageBlogs.length ? <PaginationControls page={page} totalPages={totalPages} onPageChange={setPage} /> : null}
         </div>
 
         <form className="grid gap-4" onSubmit={handleSubmit(onSubmit)}>
@@ -466,6 +623,10 @@ function TestimonialsPanel({
   onDelete: (id: string) => Promise<void>;
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(testimonials[0]?.id ?? null);
+  const [query, setQuery] = useState("");
+  const [featuredFilter, setFeaturedFilter] = useState<"all" | "featured">("all");
+  const [approvedFilter, setApprovedFilter] = useState<"all" | "approved">("all");
+  const [page, setPage] = useState(1);
   const selected = testimonials.find((testimonial) => testimonial.id === selectedId) ?? null;
   const { register, handleSubmit, reset } = useForm<TestimonialInput>({
     defaultValues: selected ?? {
@@ -479,6 +640,21 @@ function TestimonialsPanel({
       approved: false
     }
   });
+
+  const filteredTestimonials = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return testimonials.filter((testimonial) => {
+      const matchesQuery =
+        !normalizedQuery ||
+        [testimonial.name, testimonial.company, testimonial.role, testimonial.message].some((value) => value.toLowerCase().includes(normalizedQuery));
+      const matchesFeatured = featuredFilter === "all" || (featuredFilter === "featured" && testimonial.featured);
+      const matchesApproved = approvedFilter === "all" || (approvedFilter === "approved" && testimonial.approved);
+      return matchesQuery && matchesFeatured && matchesApproved;
+    });
+  }, [approvedFilter, featuredFilter, query, testimonials]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredTestimonials.length / ADMIN_PAGE_SIZE));
+  const pageTestimonials = filteredTestimonials.slice((page - 1) * ADMIN_PAGE_SIZE, page * ADMIN_PAGE_SIZE);
 
   useEffect(() => {
     reset(
@@ -495,6 +671,26 @@ function TestimonialsPanel({
     );
   }, [reset, selected]);
 
+  useEffect(() => {
+    setPage(1);
+  }, [query, featuredFilter, approvedFilter]);
+
+  useEffect(() => {
+    if (page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [page, totalPages]);
+
+  useEffect(() => {
+    if (!pageTestimonials.length) {
+      setSelectedId(null);
+      return;
+    }
+    if (!pageTestimonials.some((testimonial) => testimonial.id === selectedId)) {
+      setSelectedId(pageTestimonials[0].id);
+    }
+  }, [pageTestimonials, selectedId]);
+
   async function onSubmit(formData: TestimonialInput) {
     await onSave(formData);
     setSelectedId(null);
@@ -502,7 +698,7 @@ function TestimonialsPanel({
 
   return (
     <Card className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-text-secondary">Testimonials</p>
           <h2 className="mt-2 font-display text-2xl font-semibold text-white">Moderate social proof</h2>
@@ -513,9 +709,31 @@ function TestimonialsPanel({
         </Button>
       </div>
 
+      <div className="grid gap-3 md:grid-cols-[1.2fr,0.8fr,0.8fr]">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
+          <Input value={query} onChange={(event) => setQuery(event.target.value)} className="pl-9" placeholder="Search testimonials" />
+        </div>
+        <Select
+          value={featuredFilter}
+          onChange={(event) => setFeaturedFilter(event.target.value as "all" | "featured")}
+          options={[{ label: "All testimonials", value: "all" }, { label: "Featured only", value: "featured" }]}
+        />
+        <Select
+          value={approvedFilter}
+          onChange={(event) => setApprovedFilter(event.target.value as "all" | "approved")}
+          options={[{ label: "All approvals", value: "all" }, { label: "Approved only", value: "approved" }]}
+        />
+      </div>
+
+      <div className="flex items-center justify-between gap-3 text-sm text-text-secondary">
+        <p>{filteredTestimonials.length} testimonial{filteredTestimonials.length === 1 ? "" : "s"} found</p>
+        <p>Showing {pageTestimonials.length} on this page</p>
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-[0.38fr,0.62fr]">
         <div className="space-y-3">
-          {testimonials.map((testimonial) => (
+          {pageTestimonials.map((testimonial) => (
             <button
               key={testimonial.id}
               type="button"
@@ -530,6 +748,7 @@ function TestimonialsPanel({
               <p className="mt-1 text-xs text-text-secondary">{testimonial.company}</p>
             </button>
           ))}
+          {pageTestimonials.length ? <PaginationControls page={page} totalPages={totalPages} onPageChange={setPage} /> : null}
         </div>
 
         <form className="grid gap-4" onSubmit={handleSubmit(onSubmit)}>
@@ -578,12 +797,69 @@ function LeadsPanel({
   leads: typeof initialSnapshot.leads;
   onStatusChange: (id: string, status: "new" | "contacted" | "qualified" | "won" | "closed") => Promise<void>;
 }) {
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | (typeof leads)[number]["status"]>("all");
+  const [serviceFilter, setServiceFilter] = useState("all");
+  const [page, setPage] = useState(1);
+
+  const filteredLeads = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return leads.filter((lead) => {
+      const matchesQuery =
+        !normalizedQuery ||
+        [lead.name, lead.email, lead.service, lead.company].some((value) => value.toLowerCase().includes(normalizedQuery));
+      const matchesStatus = statusFilter === "all" || lead.status === statusFilter;
+      const matchesService = serviceFilter === "all" || lead.service === serviceFilter;
+      return matchesQuery && matchesStatus && matchesService;
+    });
+  }, [leads, query, serviceFilter, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredLeads.length / ADMIN_PAGE_SIZE));
+  const pageLeads = filteredLeads.slice((page - 1) * ADMIN_PAGE_SIZE, page * ADMIN_PAGE_SIZE);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query, statusFilter, serviceFilter]);
+
+  useEffect(() => {
+    if (page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [page, totalPages]);
+
+  const services = Array.from(new Set(leads.map((lead) => lead.service).filter(Boolean)));
+
   return (
     <Card className="space-y-6">
-      <div>
-        <p className="text-xs uppercase tracking-[0.22em] text-text-secondary">Leads</p>
-        <h2 className="mt-2 font-display text-2xl font-semibold text-white">Track incoming enquiries</h2>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-xs uppercase tracking-[0.22em] text-text-secondary">Leads</p>
+          <h2 className="mt-2 font-display text-2xl font-semibold text-white">Track incoming enquiries</h2>
+        </div>
       </div>
+
+      <div className="grid gap-3 md:grid-cols-[1.2fr,0.8fr,0.8fr]">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
+          <Input value={query} onChange={(event) => setQuery(event.target.value)} className="pl-9" placeholder="Search leads" />
+        </div>
+        <Select
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value as "all" | (typeof leads)[number]["status"])}
+          options={[{ label: "All statuses", value: "all" }, ...leadStatusOptions]}
+        />
+        <Select
+          value={serviceFilter}
+          onChange={(event) => setServiceFilter(event.target.value)}
+          options={[{ label: "All services", value: "all" }, ...services.map((service) => ({ label: service, value: service }))]}
+        />
+      </div>
+
+      <div className="flex items-center justify-between gap-3 text-sm text-text-secondary">
+        <p>{filteredLeads.length} lead{filteredLeads.length === 1 ? "" : "s"} found</p>
+        <p>Showing {pageLeads.length} on this page</p>
+      </div>
+
       <div className="overflow-x-auto">
         <table className="min-w-full text-left text-sm">
           <thead className="text-text-secondary">
@@ -596,7 +872,7 @@ function LeadsPanel({
             </tr>
           </thead>
           <tbody>
-            {leads.map((lead) => (
+            {pageLeads.map((lead) => (
               <tr key={lead.id} className="border-t border-white/10">
                 <td className="py-4 pr-4 align-top">
                   <p className="font-medium text-white">{lead.name}</p>
@@ -618,6 +894,7 @@ function LeadsPanel({
           </tbody>
         </table>
       </div>
+      {pageLeads.length ? <PaginationControls page={page} totalPages={totalPages} onPageChange={setPage} /> : null}
     </Card>
   );
 }

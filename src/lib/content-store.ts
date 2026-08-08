@@ -1,22 +1,17 @@
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  doc,
-  getDoc,
-  getDocs,
-  setDoc,
-  updateDoc
-} from "firebase/firestore";
+import { collection, doc, getDoc, getDocs } from "firebase/firestore";
 import { db, isFirebaseConfigured } from "./firebase";
 import { initialSnapshot } from "../data/site";
-import type {
-  BlogInput,
-  ContentSnapshot,
-  LeadInput,
-  ProjectInput,
-  TestimonialInput
-} from "../types/content";
+import {
+  createEnquiry as createEnquiryService,
+  deleteBlogPost as deleteBlogPostService,
+  deleteProject as deleteProjectService,
+  upsertBlogPost as upsertBlogPostService,
+  upsertProject as upsertProjectService,
+  upsertSettings as upsertSettingsService,
+  upsertTestimonial as upsertTestimonialService,
+  updateEnquiryStatus as updateEnquiryStatusService
+} from "./firebase-architecture";
+import type { BlogInput, ContentSnapshot, LeadInput, ProjectInput, TestimonialInput } from "../types/content";
 
 const STORAGE_KEY = "aditya-wadkar-portfolio-content-v1";
 
@@ -66,11 +61,11 @@ async function loadFirestoreSnapshot(): Promise<ContentSnapshot> {
     services: clone(initialSnapshot.services),
     timeline: clone(initialSnapshot.timeline),
     projects: await loadCollection("projects"),
-    blogs: await loadCollection("blogs"),
+    blogs: await loadCollection("blog_posts"),
     testimonials: await loadCollection("testimonials"),
     pricing: clone(initialSnapshot.pricing),
     faqs: clone(initialSnapshot.faqs),
-    leads: await loadCollection("leads"),
+    leads: await loadCollection("enquiries"),
     settings: settingsDoc.exists()
       ? ({ ...clone(initialSnapshot.settings), ...(settingsDoc.data() as Record<string, unknown>) } as ContentSnapshot["settings"])
       : clone(initialSnapshot.settings)
@@ -138,8 +133,11 @@ export const contentStore = {
       return { id };
     }
 
-    const ref = await addDoc(collection(db, "leads"), payload);
-    return { id: ref.id };
+    const result = await createEnquiryService(input);
+    if (!result.ok) {
+      throw new Error(result.error ?? "Unable to save enquiry");
+    }
+    return { id: result.data?.id ?? "" };
   },
 
   async upsertProject(input: ProjectInput) {
@@ -151,8 +149,11 @@ export const contentStore = {
       return { id };
     }
 
-    await setDoc(doc(db, "projects", id), payload, { merge: true });
-    return { id };
+    const result = await upsertProjectService(input);
+    if (!result.ok) {
+      throw new Error(result.error ?? "Unable to save project");
+    }
+    return { id: result.data?.id ?? id };
   },
 
   async deleteProject(id: string) {
@@ -161,7 +162,10 @@ export const contentStore = {
       return;
     }
 
-    await deleteDoc(doc(db, "projects", id));
+    const result = await deleteProjectService(id);
+    if (!result.ok) {
+      throw new Error(result.error ?? "Unable to delete project");
+    }
   },
 
   async upsertBlog(input: BlogInput) {
@@ -173,8 +177,11 @@ export const contentStore = {
       return { id };
     }
 
-    await setDoc(doc(db, "blogs", id), payload, { merge: true });
-    return { id };
+    const result = await upsertBlogPostService(input);
+    if (!result.ok) {
+      throw new Error(result.error ?? "Unable to save blog post");
+    }
+    return { id: result.data?.id ?? id };
   },
 
   async deleteBlog(id: string) {
@@ -183,7 +190,10 @@ export const contentStore = {
       return;
     }
 
-    await deleteDoc(doc(db, "blogs", id));
+    const result = await deleteBlogPostService(id);
+    if (!result.ok) {
+      throw new Error(result.error ?? "Unable to delete blog post");
+    }
   },
 
   async upsertTestimonial(input: TestimonialInput) {
@@ -195,8 +205,11 @@ export const contentStore = {
       return { id };
     }
 
-    await setDoc(doc(db, "testimonials", id), payload, { merge: true });
-    return { id };
+    const result = await upsertTestimonialService(input);
+    if (!result.ok) {
+      throw new Error(result.error ?? "Unable to save testimonial");
+    }
+    return { id: result.data?.id ?? id };
   },
 
   async deleteTestimonial(id: string) {
@@ -205,7 +218,10 @@ export const contentStore = {
       return;
     }
 
-    await deleteDoc(doc(db, "testimonials", id));
+    const result = await deleteTestimonialService(id);
+    if (!result.ok) {
+      throw new Error(result.error ?? "Unable to delete testimonial");
+    }
   },
 
   async updateSettings(settings: ContentSnapshot["settings"]) {
@@ -216,7 +232,10 @@ export const contentStore = {
       return;
     }
 
-    await setDoc(doc(db, "settings", "site"), settings, { merge: true });
+    const result = await upsertSettingsService(settings);
+    if (!result.ok) {
+      throw new Error(result.error ?? "Unable to update settings");
+    }
   },
 
   async updateLeadStatus(id: string, status: ContentSnapshot["leads"][number]["status"]) {
@@ -227,6 +246,9 @@ export const contentStore = {
       return;
     }
 
-    await updateDoc(doc(db, "leads", id), { status });
+    const result = await updateEnquiryStatusService(id, status);
+    if (!result.ok) {
+      throw new Error(result.error ?? "Unable to update enquiry status");
+    }
   }
 };
